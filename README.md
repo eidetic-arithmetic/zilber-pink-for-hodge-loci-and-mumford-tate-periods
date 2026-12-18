@@ -24,6 +24,8 @@ This release packages the paper *Zilber–Pink for Geometric Hodge Loci, Level-T
 - **Claim-by-claim proof audit:** [`papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md`](papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md)
 - **Lean 4.36.0 library:** [`Lean/ZilberPinkHodgePeriods.lean`](Lean/ZilberPinkHodgePeriods.lean) and modules under [`Lean/ZilberPinkHodgePeriods/`](Lean/ZilberPinkHodgePeriods/) (61 audited declarations, zero `sorry`, zero custom axioms; see [`Lean/AXIOM-AUDIT.txt`](Lean/AXIOM-AUDIT.txt)).
 
+**Lean status.** The Lean does not yet prove the headline theorems in full. For Theorems A, B, E and F(2), the main steps (OpenAI's finite-precision comparison theorem and classical results not yet in Mathlib) enter as `Prop` fields of the context structures in `Hypotheses.lean`, so the Lean assumes them. For Theorems C, D and F(1), the Lean checks the algebraic and combinatorial core, not the full geometric statement. A full Lean formalization is forthcoming.
+
 ## Verification
 
 From a clean clone of this repository:

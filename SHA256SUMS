@@ -16,7 +16,7 @@ fbea996d9efc61413a4a43d4fe2f215419b349b7e3b0aa077cc1acb864df25db  ./Lean/ZilberP
 0ce00c33650fdf7851b4085c000c5f3bb5a18f8f2eeb5aee3bfb5d83aa540d16  ./Lean/lake-manifest.json
 8512788a072f9df6d29fe8393d30338b5b3a4ab2864020dcf12d18c77f8c7bba  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-c585f0e4f66f08c1ff0eefac7488c0b5e25c964d89e204bef1ccd27ce9b2a37e  ./README.md
+cf5c48a0bb506a2fbf48e763cf40bcfb27d7655cacf23f0059f6580f8e9b6888  ./README.md
 87b7728f4feff804ac65519167b243a7e81c4b22dbac10e3d678d3861f8d5231  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md
 b660300410e2fb38c4e4559d1a02061d1201597d36b4c7549993dc1f620113ce  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.pdf
 0a353e9f2907330d9edb5263bbf00a1a07470efeb32bfe2d1c1a661ccff4aaac  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.tex
