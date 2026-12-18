@@ -1,0 +1,739 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\kb}{\overline{\Q}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\V}{\mathbb{V}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\uu}{\mathfrak{u}}
+\newcommand{\ppp}{\mathfrak{p}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\lfrak}{\mathfrak{l}}
+\newcommand{\pp}{B^{O(1)}}
+\newcommand{\spow}{u^{o(1)}}
+\newcommand{\hdef}{\partial}
+\newcommand{\nD}{\Delta}
+\newcommand{\ZP}{\textup{\cite{OpenAIZP2026}}}
+
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\HL}{HL}
+\DeclareMathOperator{\Loc}{Loc}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\GrW}{\Gr^W}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{3em}
+
+\title{\bfseries Zilber--Pink for Geometric Hodge Loci, Level-Three Algebraicity,\\
+the Mumford--Tate Period Conjecture, and Polynomial Mixed Bounds}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish six main theorems on the distribution of Hodge loci in geometric variations of mixed Hodge structure, the Mumford--Tate form of Grothendieck's period conjecture, and polynomial arithmetic bounds in mixed Zilber--Pink theory. Two substantial components are completely unconditional and rely solely on classical published mathematics: (i) an explicit family of counterexamples---including a compact projective base built from a rank-$5$ hypergeometric variation over $\Q(\zeta_{11}+\zeta_{11}^{-1})$ with monodromy $\Res_{K/\Q}\SO(Q_K)$ of level at least three---showing that the torus-only residual criterion in version~2 of Khelifa's mixed Hodge-locus classification fails in the presence of a constant CM elliptic curve factor (Theorem~\ref{thm:D}); and (ii) a uniform linear-in-$Q$ cusp norm bound $|v|_\infty \le C(1 + Q(\bar{v},\bar{v}))$ for integral Hodge classes in admissible graded-polarizable mixed variations, yielding an $O((1+L)^r)$ sum of degrees for Hodge loci and special closures of norm bound $L$ (Theorem~\ref{thm:F}(i)), together with the complete Lie-algebraic and Hodge-theoretic reduction of the Hodge locus outside the proper optimal union $E$ to a canonical low-level quotient $Q = B \rtimes (G/L)$ and an algebraic map $f\colon S \to A \times \Gm^b$ (Theorem~\ref{thm:C}(i)--(ii)).
+
+Combined with OpenAI's December~11, 2026 finite-precision comparison theorem for path-geometric systems~\cite{OpenAIZP2026}, we prove four further headline results: (1) descent of complex $\Delta$-optimal Hodge loci to $\kb$ via invariant differential equations on the period graph, together with uniform finiteness and degree bounds for $\Delta$- and $\partial$-optima across arbitrary complex parameters under the geometric restriction hypothesis (Theorem~\ref{thm:A}); (2) Zilber--Pink finiteness of maximal $S$-special subvarieties and of maximal numerically atypical special subvarieties---including period-dimension zero, arbitrary level, and singular-locus conventions---settling Baldi--Klingler--Ullmo Conjectures~2.5 and~2.7 and Khelifa Conjecture~1.2 for all geometric variations (Theorem~\ref{thm:B}); (3) algebraicity of the full Hodge locus for pure geometric variations of level at least three, settling Baldi--Klingler--Ullmo Conjecture~3.5 in the geometric class (Theorem~\ref{thm:C}(iii)); (4) the exact pointwise period discrepancy rank $\Omega_p(T_p D) = \Lie(M_X)_\C$, the transcendence-degree identity $\td_{\kb}\kb(x,c(x),w) = \dim M_X + \dim_p(D\cap\Gamma)$, the Mumford--Tate comparison torsor at every algebraic point, and an almost-everywhere exponential-polynomial transcendence measure on $D\cap\Gamma$ (Theorem~\ref{thm:E}); and (5) polynomial arithmetic bounds $\sum_{Z\in\OO(X)}(\deg Z + \deg S_Z) \le B^{O(1)}$ and polynomial Chow complexities for optima and their special closures in mixed Shimura varieties (Theorem~\ref{thm:F}(ii)). A companion Lean~4.36.0 library formally verifies 55 declarations covering the Lie-algebraic, counterexample, defect-optimality, uniformity-telescoping, cusp-norm, MVT derivative-exclusion, Borel--Cantelli, and gap-scaling engines with zero custom axioms.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hodge loci, Zilber--Pink conjecture, variations of mixed Hodge structure, Mumford--Tate groups, Grothendieck period conjecture, level-three variations, hypergeometric variations, mixed Shimura varieties, polynomial arithmetic bounds.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 14C30, 14D07, 11G18, 11J81, 14G35, 32G20, 17B20.
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction and Main Results}
+% ==============================================================================
+
+\subsection{Prior Work and Context}
+
+The geometry and distribution of Hodge loci lie at the intersection of Hodge theory, unlikely intersections, and transcendence theory. Cattani, Deligne, and Kaplan~\cite{CDK1995} proved that every component of the Hodge locus of a polarizable integral variation of Hodge structure is algebraic. Klingler~\cite{Klingler2017} formulated the Zilber--Pink conjecture for variations of Hodge structure in terms of atypical special subvarieties, and Baldi, Klingler, and Ullmo~\cite{BKU2024} established the distribution dichotomy for pure variations of positive period dimension, proving analytic density of the typical Hodge locus when nonempty (Theorem~3.9) and formulating the full atypical-finiteness conjecture (Conjecture~2.5), the typical-density conjecture (Conjecture~2.7), and the level-three algebraicity conjecture (Conjecture~3.5). In the mixed setting, Bakker, Brunebarbe, Klingler, and Tsimerman~\cite{BBKT2023} proved the definability of mixed period maps in $\R_{\mathrm{an},\exp}$ and the algebraicity of mixed period images, Bakker, Grimm, Schnell, and Tsimerman~\cite{BGST2023} proved finiteness for self-dual classes via Siegel reduction, Urbanik~\cite{Urbanik2024} studied degrees of pure Hodge loci, and Khelifa~\cite{Khelifa2026} extended the distribution framework to admissible variations of mixed Hodge structure (including Zariski density of the typical locus in Theorem~1.4 and Conjecture~1.2, as well as a proposed residual classification in Section~10 of version~2). On the transcendence side, Grothendieck's period conjecture predicts that the algebraic locus of the comparison matrix at an algebraic point is the Mumford--Tate torsor, and Binyamini~\cite{Binyamini2014} established sharp multiplicity bounds along polynomial vector-field trajectories. On the hypergeometric side, Fedorov~\cite{Fedorov2018} determined the Hodge numbers and signatures of rigid irreducible hypergeometric variations.
+
+Our conditional results (Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C}(iii), \ref{thm:E}, and \ref{thm:F}(ii)) build directly on OpenAI's December~11, 2026 preprint \emph{Effective Zilber--Pink for mixed Shimura varieties}~\cite{OpenAIZP2026}, specifically its finite-precision comparison theorem for path-geometric (PG) systems (Theorem~7.6), its individual algebraic optimum bound (Proposition~8.1), and its derivative-selection and nonstandard scale apparatus (Sections~6--8 and~15--16). Our unconditional results---Theorem~\ref{thm:D} (counterexamples to the torus-only residual criterion in~\cite[version~2]{Khelifa2026}), Theorem~\ref{thm:F}(i) (the cusp norm bound and $O((1+L)^r)$ degree bound), and Theorem~\ref{thm:C}(i)--(ii) (the canonical low-level quotient and algebraic detection map outside $E$)---require no input from~\cite{OpenAIZP2026}.
+
+\subsection{Setup, Scope, and Hypotheses}
+
+Let $S$ be a smooth connected complex quasi-projective variety and let $\V$ be an admissible graded-polarizable integral variation of mixed Hodge structure on $S$ (rational systems with a lattice suffice), with quasi-unipotent local monodromy at infinity. Include a Tate line $\Z(1)$ when recording Mumford--Tate groups; this leaves all flag-orbit dimensions unchanged. For an irreducible locally closed subvariety $A \subset S$, let $M_A$ denote the generic Mumford--Tate group of $\V|_A$ in a local marking on a smooth branch, let $F$ be the Hodge flag, and let $\Phi$ be the period map. Define
+\[
+ d(A) = \dim_\C M_A(\C) F,\quad
+ r(A) = \rk_{\mathrm{gen}} d\Phi|_{A_{\mathrm{sm}}},\quad
+ \nD(A) = d(A) - \dim A,\quad
+ \hdef(A) = d(A) - r(A).
+\]
+For a function $f$ on irreducible subvarieties, we call $A$ \emph{$f$-optimal in $X$} if $A$ is irreducible and relatively closed in $X$, and every irreducible relatively closed strict enlargement $Y \supsetneq A$ in $X$ satisfies $f(Y) > f(A)$. An irreducible closed subvariety $Z \subset S$ is \emph{$S$-special} (or simply \emph{special}) if it is maximal for its generic Mumford--Tate group in compatible markings (so $S$ itself is special). A strict special subvariety $Z \subsetneq S$ is \emph{numerically atypical} if $\hdef(Z) < \hdef(S)$, matching~\cite[Definition~2.2]{BKU2024} and~\cite[Definition~4.16]{Khelifa2026}.
+
+\begin{definition}[Restriction hypothesis]\label{def:restriction}
+A variation $\V$ on a smooth connected complex quasi-projective variety $S$ satisfies the \emph{restriction hypothesis} if there exists a path-geometric (PG) system in the sense of~\cite[Definitions~6.4--6.7]{OpenAIZP2026} on a smooth base $S_0$ over $\kb$, an algebraic morphism $S \to S_{0,\C}$ over $\C$, and an embedding of $\V$ into the tensor category of complex variations of mixed Hodge structure generated by the pullback of the PG system and Tate objects. Note that the subquotient $\V$ on $S$ need not carry arithmetic realizations of its own.
+\end{definition}
+
+As shown in Section~\ref{sec:geometric-consequences}, every rational subquotient variation of tensor constructions built from the cohomology of smooth projective families (or complements of relative simple normal crossings divisors in smooth projective families) over $S$, in arbitrary cohomological degrees, satisfies the restriction hypothesis.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Result} & \textbf{Dependency status} & \textbf{External inputs} \\
+\midrule
+Theorem~\ref{thm:A} & Conditional & OpenAI~\cite[Thm.~7.6, Prop.~8.1]{OpenAIZP2026}; definable Chow~\cite{BBKT2023}. \\
+Theorem~\ref{thm:B} & Conditional & Theorem~\ref{thm:A}; algebraicity of period images~\cite{BBKT2023,Khelifa2026}; typical density~\cite{BKU2024,Khelifa2026}. \\
+Theorem~\ref{thm:C}(i)--(ii) & \textbf{Unconditional} & Classical Hodge theory and Lie theory only. \\
+Theorem~\ref{thm:C}(iii) & Conditional & Theorem~\ref{thm:C}(i)--(ii) + finiteness of $E$ from Theorem~\ref{thm:A}. \\
+Theorem~\ref{thm:D} & \textbf{Unconditional} & Classical Hodge theory and Fedorov~\cite{Fedorov2018} only. \\
+Theorem~\ref{thm:E} & Conditional & OpenAI~\cite[Thm.~7.6]{OpenAIZP2026} (Sections~6--8, 15--16). \\
+Theorem~\ref{thm:F}(i) & \textbf{Unconditional} & Siegel reduction~\cite{BGST2023}; definability and $\mathfrak{sl}_2$-splitting~\cite{BBKT2023}. \\
+Theorem~\ref{thm:F}(ii) & Conditional & Theorem~\ref{thm:F}(i) + OpenAI~\cite[Thm.~7.6]{OpenAIZP2026} + Binyamini~\cite{Binyamini2014}. \\
+\bottomrule
+\end{tabularx}
+\caption{Exact dependency classification of the six main theorems.}
+\label{tab:scope}
+\end{table}
+
+\subsection{Statements of the Six Main Theorems}
+
+\begin{maintheorem}[Descent and uniform finiteness of optimal Hodge loci]\label{thm:A}
+Assume OpenAI's finite-precision comparison theorem and individual algebraic optimum bound~\cite[Theorem~7.6, Proposition~8.1]{OpenAIZP2026}. Under the restriction hypothesis (Definition~\ref{def:restriction}), in every locally closed complex subvariety $X \subset S$ there are only finitely many $\nD$-optima, and the same holds for $\hdef$-optima. In a fixed projective embedding, the sum of the degrees of the optima is bounded in terms of the degree of $\overline{X}$ (counting all components), independently of the complex coefficients and the deleted boundary.
+
+Moreover, if $\V$ itself is path-geometric, the embedding is over $\kb$, and $X$ is defined over $\kb$, then every complex $\nD$-optimum of $X$ descends to $\kb$, and one obtains a recursive bound in degree alone for arbitrary complex inputs from the fixed presentation.
+\end{maintheorem}
+
+\begin{maintheorem}[Zilber--Pink for geometric Hodge loci]\label{thm:B}
+Under the hypotheses of Theorem~\ref{thm:A}, the following hold:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Every closed complex subvariety $X \subset S$ contains only finitely many maximal $S$-special subvarieties.
+\item There are only finitely many maximal numerically atypical special subvarieties of $S$, and their union is a proper closed algebraic subset of $S$.
+\item One may additionally count as atypical all strict special subvarieties contained in a fixed proper closed algebraic subset of $S$ (in particular, the inverse image of the singular locus of the period image, under either closure or constructible-germ conventions).
+\item In the pure case, if the typical Hodge locus is nonempty then it is analytically dense in $S$; in the mixed case, if the typical Hodge locus is nonempty then it is Zariski dense in $S$. If there is no typical component, the full Hodge locus is a finite union of proper special subvarieties.
+\end{enumerate}
+\end{maintheorem}
+
+In particular, Theorem~\ref{thm:B} establishes Baldi--Klingler--Ullmo Conjectures~2.5 and~2.7~\cite{BKU2024} and Khelifa Conjecture~1.2~\cite{Khelifa2026} for all variations of geometric origin, with no lower bound on period dimension, no simplicity condition on the adjoint group, and arbitrary level.
+
+For Theorem~\ref{thm:C}, pass to finite level so monodromy lies in the connected algebraic monodromy group, and write
+\[
+ P = M_S,\qquad U = R_u(P),\qquad G = P/U,\qquad
+ E = \bigcup_{Z \text{ }\nD\text{-optimal in } S,\, Z \ne S} Z.
+\]
+Let $\HL(\V) \subset S$ be the full Hodge locus (points $x \in S$ with $M_x \subsetneq P$). Define the \emph{level} of a simple rational Lie ideal in $\Lie G^{\mathrm{der}}$ as the largest $|p|$ for which its complexification has a nonzero $(p,-p)$ summand, and the level of a product as the minimum over its rational simple factors (vacuous for the zero algebra), following~\cite[Definitions~4.13--4.15]{BKU2024}. Let $L \lhd G$ be the connected product of the simple factors of $G^{\mathrm{der}}$ of level at least three, and let $H_0 \lhd G$ be the connected algebraic monodromy on $\GrW \V$.
+
+\begin{maintheorem}[Canonical low-level quotient and level-three algebraicity]\label{thm:C}
+Let $\V$ be an admissible graded-polarizable integral variation of mixed Hodge structure on $S$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Unconditional)} There is a canonical quotient $P \to Q$ whose reductive quotient is $G/L$ and whose unipotent radical $B$ is a vector group of Hodge types $(-1,0)$, $(0,-1)$, and $(-1,-1)$ (zero in all other weights). For any faithful representation of $Q$, with induced variation $\V_Q$,
+\[
+ \HL(\V) = E \cup \HL(\V_Q),
+\]
+and $Q$ is the largest quotient of $P$ with these restrictions on reductive levels and abelian unipotent radical.
+\item \textup{(Unconditional)} Suppose $\Lie H_0$ has level at least three. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is a canonical quotient $\pi\colon P \to Q_2$ with constant reductive variation and unipotent radical of nilpotency class at most two and Lie types in $\{(-1,0),(0,-1),(-1,-1)\}$ such that
+\[
+ M_x = \pi^{-1}(\pi(M_x)) \qquad (x \notin E).
+\]
+\item After passing to finite level, there is an algebraic morphism $f\colon S \to A \times \Gm^b$ into a fixed abelian variety $A$ and split torus $\Gm^b$ such that
+\[
+ \HL(\V) = E \cup \bigcup_{\lambda} (\lambda f)^{-1}\bigl((\operatorname{target}\lambda)_{\mathrm{tors}}\bigr),
+\]
+where $\lambda$ ranges over quotient homomorphisms up to isogeny onto a simple abelian variety or onto $\Gm$. If $H_0 = G^{\mathrm{der}}$, then $A$ is of CM type.
+\end{enumerate}
+\item \textup{(Conditional on Theorem~\ref{thm:A})} If $\V$ satisfies the restriction hypothesis and $\Lie H_0$ has level at least three, then $\HL(\V)$ is Zariski dense in $S$ if and only if some $\lambda f$ is dominant; otherwise $\HL(\V) = E$ is a finite union of proper special subvarieties. For every pure geometric variation of level at least three (for instance, primitive middle cohomology of smooth quintic threefolds and the hypersurface families of~\cite[Corollary~1.6]{BKU2024}), $\HL(\V) = E$ is a proper closed algebraic subset of $S$.
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:C}(3) settles the level-three algebraicity conjecture~\cite[Conjecture~3.5]{BKU2024} for geometric variations, including isolated Hodge points.
+
+\begin{maintheorem}[Unconditional counterexamples to the torus-only residual criterion]\label{thm:D}
+Let $\HH$ be any polarizable integral pure variation of Hodge structure on a smooth connected base $T$ whose connected algebraic monodromy is nonzero, has level at least three, and equals its generic derived group, and let $C$ be an elliptic curve with complex multiplication. On $S = T \times C$, form the direct sum of the pullback of $\HH$ and the elliptic logarithm variation
+\[
+ 0 \longrightarrow H_1(C,\Z) \longrightarrow \LL \longrightarrow \Z(0) \longrightarrow 0
+\]
+of the identity normal function on $C$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The graded monodromy has level at least three and equals the generic reductive derived group, and $\ppp^{-1,-1} = 0$, yet every slice $T \times \{z\}$ for $z \in C_{\mathrm{tors}}$ is a transverse codimension-one special subvariety at neat level (so the typical Hodge locus is Zariski dense).
+\item Taking $T$ to be the smooth projective compactification of a torsion-free congruence cover of $\PP^1 \setminus \{0,1,\infty\}$ carrying the rank-$5$ hypergeometric variation over $K = \Q(\zeta_{11}+\zeta_{11}^{-1})$ with local monodromies $A$, $A^{-1}B$, $B^{-1}$ for root sets $R = \{1,\zeta,\zeta^{-1},\zeta^2,\zeta^{-2}\}$ and $-R$, the base $S = T \times C$ is smooth projective (empty boundary, no dominant regular map to $\Gm$), the variation $\HH$ has connected rational monodromy $\Res_{K/\Q}\SO(Q_K)$ of level three equal to its generic derived group, and $\HL(\V)$ is still Zariski dense.
+\end{enumerate}
+In particular, both alternatives of~\cite[Theorem~1.19, Corollaries~10.4--10.5]{Khelifa2026} (version~2) fail in the presence of a CM factor, tracing to~\cite[Lemma~10.7]{Khelifa2026}: for an imaginary quadratic torus $\Res_{K/\Q}\Gm$, the intersection of kernels of rational characters is the norm-one torus, strictly larger than the trivial derived group. This theorem is completely unconditional.
+\end{maintheorem}
+
+For Theorem~\ref{thm:E}, fix a path-geometric system on $S/\kb$ (with a Tate line included and finite level taken), let $c(x)$ denote the Betti-to-de Rham comparison matrix in a marked algebraic frame chart (including inverses), adjoin any finite tuple $w$ of free affine coordinates, and let $\Gamma = \{(x,\sigma,w) : \sigma = c(x)\}$ be the comparison graph. Set $\Phi = c(x)^{-1}\sigma$ and $\Omega = \Phi^{-1}d\Phi = \sigma^{-1}\nabla\sigma$, where $\nabla$ is the algebraic connection. For any complex point $p = (x,c(x),w) \in \Gamma$, write $D = \Loc_{\kb}(p)$ and $X = \Loc_{\kb}(x)$ for their irreducible algebraic loci over $\kb$, and mark the generic Mumford--Tate group $M_X$ at $x$. Say a polynomial $P$ over $\kb$ has \emph{budget} $B \ge 2$ if its degree, the degree of a common coefficient number field, and all absolute logarithmic coefficient heights are at most $B$.
+
+\begin{maintheorem}[Pointwise discrepancy rank, Mumford--Tate period conjecture, and transcendence measure]\label{thm:E}
+Assume~\cite[Theorem~7.6]{OpenAIZP2026}. For every complex point $p = (x,c(x),w) \in \Gamma$ (allowing arbitrary transcendental $x$ and $w$):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Omega_p(T_p D) = \Lie(M_X)_\C$, the germ $D \cap \Gamma$ at $p$ is smooth, and
+\[
+ \td_{\kb}\kb(x,c(x),w) = \dim M_X + \dim_p(D \cap \Gamma).
+\]
+In particular, $p$ is isolated on $D \cap \Gamma$ by algebraic equations over $\kb$ if and only if $\td_{\kb}\kb(x,c(x),w) = \dim M_X$.
+\item \textup{(Mumford--Tate form of Grothendieck's period conjecture)} If $x \in S(\kb)$ is an algebraic point (and there are no extra coordinates $w$), then the algebraic locus of $c(x)$ over $\kb$ in the frame group is the full comparison torsor $c(x) M_x$, and all Hodge tensors have algebraic images in the de Rham realization under the comparison isomorphism.
+\item On a sufficiently small connected patch of $D \cap \Gamma$ about $p$, almost every point $a$ (with respect to complex or real Lebesgue measure in local coordinates, and $p$ itself when $\dim_p(D\cap\Gamma) = 0$) admits a finite exponent $C_a$ such that every polynomial $P$ over $\kb$ of budget $B \ge 2$ satisfies
+\[
+ P(a) = 0 \qquad\text{or}\qquad |P(a)| \ge \exp(-B^{C_a}).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+For Theorem~\ref{thm:F}, measure the \emph{complexity} of a locally closed algebraic input $X$ in a fixed projectively embedded mixed Shimura variety $S$ over $\kb$ by a number $B \ge 2$ bounding the length of a Boolean description by polynomial zero tests, their degrees, the absolute degree of a common coefficient field, and the absolute logarithmic heights of the coefficients; for an irreducible projective subvariety, measure complexity by its degree, the field degree of its normalized Chow coordinates, and their logarithmic height. Write $S_A$ for the smallest special closure of $A$, $a(A) = \dim S_A$, $\delta(A) = a(A) - \dim A$, and $\OO(X)$ for the set of $\delta$-optima of $X$.
+
+\begin{maintheorem}[Unconditional cusp norm bound and polynomial mixed Zilber--Pink]\label{thm:F}
+\mbox{}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \textup{(Unconditional)} Let $\V$ be an admissible integral graded-polarizable variation of mixed Hodge structure on $S$, with a flat integral polarization $Q$ on $\GrW_0$ positive on Hodge classes. On every flat sector marking in normal crossings charts, uniformly over the sector, every integral Hodge vector $v \in W_0 \cap F^0$ satisfies
+\[
+ |v|_\infty \le C\bigl(1 + Q(\bar{v}, \bar{v})\bigr),
+\]
+where $\bar{v}$ is the weight-zero image of $v$. Consequently, for fixed constructions of maximum total rank $r$, the sum of degrees of distinct irreducible closed algebraic subvarieties arising locally as components of the Hodge locus of some list of norm bound $L \ge 1$ (and in particular the sum of degrees of distinct special closures $S_A$ admitting a detecting list of norm bound $L$) is $O((1+L)^r)$.
+\item \textup{(Conditional on~\cite[Theorem~7.6]{OpenAIZP2026})} Fix a connected mixed Shimura variety $S$ at congruence level in a projective embedding of its canonical model. For every algebraic locally closed $X \subset S$ of complexity at most $B \ge 2$,
+\[
+ \sum_{Z \in \OO(X)} \bigl(\deg Z + \deg S_Z\bigr) \le \pp,
+\]
+and every optimum $Z \in \OO(X)$ together with its special closure $S_Z$ (in particular, the special closure $S_A$ of any irreducible algebraic $A$ of complexity $B$) has Chow complexity $\pp$. Moreover, for any algebraic point $b \in S(\kb)$ and polynomial $P$ of joint complexity at most $B$, either $P(b,c(b)) = 0$ or $|P(b,c(b))| \ge 2^{-\pp}$.
+\end{enumerate}
+\end{maintheorem}
+
+% ==============================================================================
+\section{Local Geometry, Deflation, and Descent of Optima \texorpdfstring{(Proof of Theorem~\ref{thm:A})}{(Proof of Theorem A)}}
+\label{sec:descent}
+% ==============================================================================
+
+\subsection{Local Detecting Equations and Deflation}
+
+We recall the following facts from~\cite[Section~6.1]{OpenAIZP2026}. In a fixed finite list of tensor constructions, the pointwise stabilizer of the Hodge vectors is the Mumford--Tate group. On a connected marked branch, the Hodge flag stays in a single complex orbit of its generic Mumford--Tate group (since its splitting cocharacter varies continuously inside that group), and for fixed Hodge indices there are finitely many such orbits, distinguished locally by the conjugacy class of the cocharacter on a root of unity of sufficiently large order. For any inclusion $A \subset B$ in compatible frames (using resolution on the singular locus), the generic group can only shrink, so $d(A) \le d(B)$. Likewise, the increment $d_{\U\oplus\V} - d_\V$ from a summand to a direct sum is nondecreasing under inclusion: it equals the dimension modulo $F^0$ of the kernel Lie algebra of the projection, and restriction passes to a Lie subalgebra with the induced filtration.
+
+Choose in a marking a finite ordered list $v$ of integral Hodge vectors forming rational bases for the detecting constructions of an irreducible $Z$ at a smooth point. Write $H_v$ for the analytic locus where every $v_j$ remains Hodge; in a comparison frame $c(x)$ this is the condition
+\[
+ \rho(c(x)) v_j \in F^0_{\mathrm{dR}}(x),
+\]
+since membership in $W_0$ is flat. For PG systems in the fixed algebraic charts of~\cite{OpenAIZP2026}, clearing denominators turns these into polynomial equations over $\kb$ in $(x, c(x))$.
+
+\begin{lemma}[Local germ of an optimum]\label{lem:germ}
+Let $Z$ be $\nD$-optimal or $\hdef$-optimal in $X$. At a general smooth point of an analytic patch of $Z$, the germ of $X \cap H_v$ coincides with the smooth germ of $Z$.
+\end{lemma}
+\begin{proof}
+Bound the polarizing norms of the entries of a detecting list on $\GrW_0$ by a fixed $L$ sufficient for $v$. Consider the locus in $S$ where there exists an integral Hodge list $w$ of the same format and norm bound $L$ whose pointwise stabilizer has complex flag-orbit dimension at most $d(Z)$. This locus is closed analytic: locally only finitely many integral vectors satisfy the norm bound by positive definiteness of the metric on weight zero and continuity of the real splitting lifting Hodge vectors, while the orbit-dimension bound is a determinantal rank test for the Lie action.
+
+This locus is also definable in $\R_{\mathrm{an},\exp}$: on each of the finitely many marked sectors at infinity, only finitely many integral lists occur for fixed $L$ by Lemma~\ref{lem:short} below (proved completely unconditionally in Section~\ref{sec:polynomial}), and the period flags on these sectors are definable by~\cite{BBKT2023}. Passing to finite level and finite images, definable Chow yields a closed algebraic locus (as in~\cite[Corollary~1.2]{BBKT2023} with an additional rank test). On every irreducible component of this algebraic locus, the generic orbit dimension $d$ is at most $d(Z)$, because this already holds for the point group at every point.
+
+The locus contains $Z$, and near the marked point on $Z$ it contains $H_v$, because the splitting cocharacter takes values in $\Stab(v) = M_Z$ wherever the vectors $v$ remain Hodge, and its orbit dimension is locally constant by the finite-orbit property. Intersect with $X$. Any irreducible component properly containing $Z$ would contradict $\nD$- or $\hdef$-optimality, because neither dimension nor period rank can decrease under enlargement (for rank, restrict to resolutions or use local analytic image dimension). Avoiding all other components on a smaller patch gives the result.
+\end{proof}
+
+\begin{lemma}[Deflation to regular equations and horizontal lifts]\label{lem:deflation}
+On a PG chart, let a smooth connected patch $U$ be cut out set-theoretically by finitely many polynomial tests over $\kb$ in $(x,c(x))$. After shrinking to a nonempty open subpatch, $U$ is cut out by such polynomial tests with independent differentials on the comparison graph. Coordinate derivatives on this patch in free base coordinates lift to rational vector fields over $\kb$ on the frame chart, tangent to the graph and to the regular tests wherever the chosen Jacobian minor is invertible.
+\end{lemma}
+\begin{proof}
+In fixed \'etale base coordinates, the algebraic connection gives horizontal rational lifts of the coordinate derivatives. Start with no independent tests. Suppose the independent tests constructed so far cut out a smooth manifold $N$ of dimension strictly larger than $\dim U$. Solving the implicit equations via a nonvanishing Jacobian minor yields horizontal rational derivations with prescribed free velocities on $N$. Clearing a common denominator produces, for any constant free direction, a polynomial vector field $V$ tracing a straight free line up to regular reparametrization.
+
+Some original test $f$ does not vanish identically on $N$. Let $t \ge 1$ be the minimum finite vanishing order of $f|_N$ along points of $U$ in the patch. At a point attaining $t$, pick a rational direction detecting the leading homogeneous term. Then $V^{t-1} f$ vanishes on the patch of $U$ and has nonzero derivative on $N$ at that point. Append $V^{t-1} f$, shrink the patch, and iterate until $\dim N = \dim U$. All derivations remain rational over $\kb$ because the horizontal lifts and charts are algebraic over $\kb$; only the choice of direction uses the analytic patch. Dividing out the common denominator yields the final basis derivations.
+\end{proof}
+
+\subsection{Descent of Complex \texorpdfstring{$\nD$}{Delta}-Optima}
+
+Assume now that $S$ and $\V$ have a PG presentation over $\kb$ and $X \subset S$ is locally closed over $\kb$. Passing to a finite \'etale level cover preserves optimality (components above a subvariety dominate it by flatness with unchanged dimension and generic group, and strict inclusions stay strict by finiteness), so we may work at level.
+
+\begin{theorem}[Descent of $\nD$-optima]\label{thm:descend}
+Every complex $\nD$-optimum $Z$ in an algebraic locally closed $X \subset S$ descends to $\kb$.
+\end{theorem}
+\begin{proof}
+Set $s = \dim Z$. By Lemmas~\ref{lem:germ} and~\ref{lem:deflation}, there is a smooth patch on the comparison graph cut out by a regular polynomial subsystem $E(x, c(x)) = 0$ defined over $\kb$ (using equations of $\overline{X}$ restricted to its open part). Take a compactly contained coordinate polydisk inside a single marked sector on which $E = 0$ cuts out exactly the chosen branch of $Z$, and write $p(z) = (x(z), c(x(z)))$ in the $s$ free coordinates. After an affine rescaling over $\kb$, $p(z)$ extends past the closed unit polydisk, and the horizontal lifts $D_j$ from Lemma~\ref{lem:deflation} are regular near it with denominators bounded away from zero.
+
+Work in the countably saturated enlargement (setting~U) of~\cite[Section~7]{OpenAIZP2026} with a positive infinite scale $u$. A list is \emph{low} if its length, polynomial degrees, common coefficient field degree, and logarithmic heights are at most $\spow$. For a fixed standard $g$, a number is \emph{moderate} if its positive logarithm is at most $u^{g+o(1)}$, and \emph{negligible} if it is zero or its inverse is not moderate. A tuple has \emph{gap} if every low polynomial negligible there vanishes there. We denote an ordinary complex optimum and its internal extension by the same symbol $Z$; local properties and optimality against internal varieties transfer.
+
+\smallskip
+\noindent\emph{Step 1: Derivative-controlled point selection.}
+For sufficiently large fixed $g$, choose $z$ in the half polydisk such that for every low polynomial $P$,
+\begin{equation}\label{eq:der-control}
+ P(p(z))\ \text{negligible} \quad\Longrightarrow\quad (D_j P)(p(z))\ \text{negligible for every } 1 \le j \le s.
+\end{equation}
+To verify this (cf.~\cite[Lemma~8.3]{OpenAIZP2026}), include all polynomials of degree $\le u$ with individual coefficient degree and logarithmic height $\le u$. Counting minimal polynomials gives at most $\exp(u^C)$ such polynomials; by substitution and Cauchy estimates on a slightly smaller polydisk, their values and first two derivatives along $p$ are bounded by $\exp(u^C)$ after enlarging the standard constant $C$. For any standard rational $r > g > C$, put $\tau = \exp(-u^r)$. On the real half cube, discard the bad set $\{|P\circ p| < \tau,\ |\partial_j(P\circ p)| > \tau^{1/8}\}$. Partitioning lines in direction $j$ into $O(\tau^{-1/4})$ intervals of length at most $\tau^{1/4}$, if an interval meets the bad set then projecting $P\circ p$ onto the real direction of its derivative there gives a projected derivative exceeding $\tau^{1/8}/2$ on the entire interval (since the second derivative is at most $\exp(u^C) \ll \tau^{-1/8}$). By the mean value theorem, the discarded length in that interval is at most $4\tau^{7/8}$ (formally verified in Lean as \texttt{mvt\_projected\_\allowbreak derivative\_\allowbreak sublevel\_\allowbreak diam}). Summing over $O(\tau^{-1/4})$ intervals, all $s$ coordinates, and at most $\exp(u^C)$ polynomials gives total discarded volume $O(\exp(u^C)\tau^{5/8})$, which is infinitesimal. Countable saturation over all standard rational $r > g$ supplies a point $z$ satisfying~\eqref{eq:der-control}. (For $s=0$, take the single point itself.)
+
+\smallskip
+\noindent\emph{Step 2: Invariant equations and branch capture.}
+Write $p = p(z)$ and let $T$ be its residue low locus. By the finite-precision comparison theorem~\cite[Theorem~7.6(ii)]{OpenAIZP2026}, there exists a representative $q = (y, c(y))$ on the comparison graph with gap and with the same residue as $p$. Since the equations $E$ are low and vanish at $p$, they vanish at $q$ by gap, and the standard margins keep $q$ on the same smooth patch of $Z$.
+
+By gap, $T$ is the exact low locus of $q$, and $q$ is low generic and smooth on $T$. If a low polynomial $P$ vanishes on $T$, then $P(p)$ is negligible; by~\eqref{eq:der-control}, $(D_j P)(p)$ is negligible, hence $(D_j P)(q)$ is negligible. Clearing the fixed nonnegligible denominators of $D_j$, gap and low genericity force $D_j P$ to vanish identically on $T$ wherever defined. Taking low equations cutting out $T$ smoothly at $q$ (\cite[Lemma~7.2]{OpenAIZP2026}), every $D_j$ is tangent to $T$ on an open neighborhood of $q$. By local uniqueness of analytic integral curves (applied internally on a possibly infinitesimal positive neighborhood), the successive flows of the $D_j$ through $q$---which are the parameter translations on the graph---stay in $T$. Thus $T$ contains a relatively open graph patch of $Z$.
+
+\smallskip
+\noindent\emph{Step 3: Orbit-dimension inequality.}
+Let $Y$ be the relative closure in $X$ of the projection of $T$ to the base. Then $Y$ is irreducible, low, and satisfies $Z \subseteq Y \subseteq X$. On the frame space define
+\[
+ \pi(x,\sigma) = (x, \sigma^{-1} F_{\mathrm{dR}}(x)),\qquad \Omega = \sigma^{-1}\nabla\sigma.
+\]
+The flags along $Z$ lie in the closure of the union of the finitely many $M_Z$-orbits of dimension $d(Z)$ of cocharacter flags of the given indices (\cite[Lemma~6.2]{OpenAIZP2026}). This closure has dimension $d(Z)$ and is defined over $\kb$ (via the rational detecting list for $M_Z$ and elimination, as in~\cite[Section~8.2]{OpenAIZP2026}). Its equations hold at $q$, hence on $T$, so
+\[
+ \dim \pi(T) \le \dim Y + d(Z).
+\]
+On the other hand, \cite[Theorem~7.6(ii)]{OpenAIZP2026} gives $\Omega(T_q T) = \Lie(M_Y)_\C$, whose infinitesimal action on the flag has rank $d(Y)$ by the orbit lemma. This action factors through $d\pi$ via $d\pi(w) = (\xi,\eta) \mapsto dF_y(\xi) - \eta$ (where $F(x) = c(x)^{-1} F_{\mathrm{dR}}(x)$), and its kernel on the image of $d\pi$ contains the $s = \dim Z$ independent horizontal tangent directions along the graph patch of $Z \subset T$. Hence
+\[
+ s + d(Y) \le \rk(d\pi|_{T_q T}) \le \dim Y + d(Z).
+\]
+Since $Z$ is $\nD$-optimal in $X$, this forces $\nD(Y) \le \nD(Z)$ and therefore $Y = Z$ (verified in Lean as \texttt{descent\_orbit\_ineq\_forces\_eq}). Thus the internal extension of $Z$ is defined over the internal algebraic numbers, so $Z$ is defined over $\kb$ by elementarity (applied to normalized Chow coordinates of $\overline{Z}$).
+\end{proof}
+
+\subsection{Uniformity Across Complex Parameters and Proof of \texorpdfstring{Theorem~\ref{thm:A}}{Theorem A}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+First assume $\V$ is PG on its own base $S/\kb$ and $X \subset S$ is defined over $\kb$. By Theorem~\ref{thm:descend}, every complex $\nD$-optimum of $X$ is defined over $\kb$. Proposition~8.1 of~\cite{OpenAIZP2026} then bounds each individual algebraic optimum using $\nD = d - \dim$ (its proof in Section~8.2 there uses only the orbit lemma, Theorem~7.6, and arithmeticity of the optimum, which Theorem~\ref{thm:descend} now supplies; equivalently, run the scale proof of Proposition~\ref{prop:arith}(3) below with $d$ in place of $a$). Northcott's theorem on normalized Chow points gives finiteness, and the proof search of~\cite[Lemma~7.1]{OpenAIZP2026} gives a recursive bound in the arithmetic case.
+
+Next, we prove uniformity across complex fibers via a common-section argument (cf.~\cite[Lemma~3.2]{OpenAIZP2026}), handling the fact that $\nD$ can be negative and the parameter base $B$ need not carry a positive-rank period map. Let $X_b \subset S$ be a family of closed sets over a parameter space $B/\kb$ (for our application, affine space) with closed total incidence in $B \times S$. Endow $B$ with the constant Tate system, put $t = \dim B$ and $m = t + 1$, and form the fibered power
+\[
+ R_i = \{(b, x_1, \ldots, x_i) : x_j \in X_b\} \subset B \times S^i,\qquad R_0 = B,
+\]
+carrying the direct sum of the variations from the $S$ factors (which is PG by the product property of~\cite[Section~6.2]{OpenAIZP2026}). For each of the finitely many $\nD$-optima $T$ of $R_m$, let $T_i$ be its relative projection closure in $R_i$.
+
+Fix $b \in B(\C)$ and any finite nonempty sublist of $\nD$-optima of $X_b$. Pick a very general point on each member for each slot $1 \le i \le m$, avoiding countably many proper analytic exceptional loci so that every product of distinct slots realizes its generic $d$. Set $b_0 = b$. At step $i$, if possible choose a member $Z_i$ from the sublist that is not an irreducible component of any fiber $T_i(b_{i-1})$, and append its chosen point to obtain $b_i$. Suppose this succeeds for all $m$ steps. Put $P = \{b\} \times \prod_{i=1}^m Z_i$ and enlarge $P$ to a $\nD$-optimum $T$ of $R_m$ with $\nD(T) \le \nD(P)$ (maximizing dimension among enlargements of defect $\le \nD(P)$). Write $P_i$ for the partial products and pick an irreducible component $W_i$ of $T_i(b_{i-1})$ containing $Z_i$; by construction, $W_i \supsetneq Z_i$.
+
+For $A \in \{T, P\}$, set $e_i(A) = d(A_i) - d(A_{i-1})$. The direct-sum increment monotonicity under restriction to the slice yields $e_i(T) \ge d(\{b_{i-1}\} \times W_i) - d(b_{i-1})$, with equality for $P, Z_i$ by very general choice of points. Applying increment monotonicity again to the restriction from $W_i$ to $Z_i$ (with prior coordinates fixed) and using $\nD$-optimality of $Z_i$ in $X_b$ plus the fiber dimension inequality $\dim W_i \ge \dim T_i - \dim T_{i-1}$ gives
+\begin{align*}
+ e_i(T) - e_i(P)
+ &\ge d(W_i) - d(Z_i) \\
+ &\ge 1 + \dim W_i - \dim Z_i \\
+ &\ge 1 + \dim T_i - \dim T_{i-1} - \dim Z_i.
+\end{align*}
+Summing over $i = 1, \ldots, m$ and using $d(T_0) \ge d(P_0)$ and $\dim T_0 \le t$ gives
+\[
+ d(T) - d(P) \ge m + \dim T - t - \dim P = 1 + \dim T - \dim P,
+\]
+contradicting $\nD(T) \le \nD(P)$ (formally verified in Lean as \texttt{common\_section\_\allowbreak telescoping\_\allowbreak contradiction}). Hence at some step $i \le m$, every member of the sublist appears as a component of some fiber $T_i(b_{i-1})$. Because Segre degree does not increase under projection to a subproduct or in the sum over components of a coordinate section (\cite[Section~3.1]{OpenAIZP2026}), the sum of degrees of the sublist is bounded by the finite sum of degrees over all optima $T$ of $R_m$. Applying this to the universal family of degree-$D$ projective hypersurfaces (separating exterior points by linear projections and padding) bounds all complex locally closed inputs of degree $\le D$ recursively from the PG presentation.
+
+Under the restriction hypothesis, replace the complex morphism $S \to S_{0,\C}$ by its graph in $S_{0,\C} \times \PP^N_\C$ (carrying the constant variation on $\PP^N$). Graph degrees on input closures are bounded by B\'ezout. Writing $\U$ for the full restricted PG system on the graph, $d_{\U\oplus\V} = d_\U$ because the flag of a tensor subquotient is induced by that of $\U$, so $d_\U - d_\V$ is nondecreasing under inclusion. Hence every $\nD_\V$-optimum is a $\nD_\U$-optimum (Lean: \texttt{directSum\_deltaOptimal\_transfer}), transferring all finiteness and degree bounds to $\V$.
+
+Finally, let $Z$ be $\hdef$-optimal in $X$, and write $\nu(Y) = \dim Y - r(Y)$ so that $\nD(Y) = \hdef(Y) - \nu(Y)$. At a general smooth point of $Z$ as in Lemma~\ref{lem:germ}, the period fiber germ in $X$ lies in $Z$ (a constant flag preserves the detecting list), so it has dimension $\nu(Z)$. For any enlargement $Y \supsetneq Z$ in $X$, upper semicontinuity of holomorphic fiber dimension gives $\nu(Y) \le \nu(Z)$, so $\nD(Z) < \nD(Y)$ (Lean: \texttt{partialOptimal\_imp\_deltaOptimal}). Thus every $\hdef$-optimum is a $\nD$-optimum, completing the proof.
+\end{proof}
+
+\begin{remark}[Klingler's Hodge codimension]\label{rem:klingler}
+The same inclusion holds for Klingler's Hodge codimension $\kappa(A) = \dim \Gr_F^{-1}\Lie M_A - r(A)$~\cite[Definition~1.5]{Klingler2017}: the difference $\hdef(A) - \kappa(A)$ is the sum of dimensions of $\Gr_F^p \Lie M_A$ for $p \le -2$, which is nondecreasing under enlargement by restriction and strictness. Hence every $\kappa$-optimum is $\hdef$-optimal (Lean: \texttt{klinglerOptimal\_imp\_partialOptimal}) and therefore $\nD$-optimal.
+\end{remark}
+
+% ==============================================================================
+\section{Special Subvarieties, Singular Period Images, and Geometric Consequences \texorpdfstring{(Proof of Theorem~\ref{thm:B})}{(Proof of Theorem B)}}
+\label{sec:zilber-pink}
+% ==============================================================================
+
+\begin{lemma}[Special subvarieties minimize $\nD$]\label{lem:special-min}
+If $Z \subset S$ is $S$-special, then $\nD(Z) \le \nD(W)$ for every irreducible enlargement $W \supseteq Z$ in $S$.
+\end{lemma}
+\begin{proof}
+First, the detecting list of $Z$ cuts out $Z$ set-theoretically near a general point, as in Lemma~\ref{lem:germ}: in the bounded-norm union, impose the additional monodromy-invariant condition $\dim \Stab(w) \le \dim M_Z$. The resulting locus is still closed analytic and definable, hence algebraic; any component properly containing $Z$ would have connected generic group containing $M_Z$ of dimension $\le \dim M_Z$, contradicting specialness.
+
+Now take a local irreducible branch of $W$ containing the germ of $Z$ with compatible markings. Its flags lie in the $M_W(\C)$-orbit of the flag at the point, inside which the $M_Z(\C)$-orbit has codimension $d(W) - d(Z)$. The inverse image of the smaller orbit satisfies the detecting equations (since $M_Z$ fixes the list) and contains the germ of $Z$. The analytic dimension inequality on the branch therefore yields $\dim Z \ge \dim W - (d(W) - d(Z))$, i.e., $\nD(Z) \le \nD(W)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+(1) Let $Z$ be maximal $S$-special in a closed $X \subset S$. Any strict irreducible enlargement $Y \supsetneq Z$ in $X$ is not $S$-special, so it admits a strict enlargement $W \supsetneq Y$ in $S$ with $M_W = M_Y$ (hence $d(W) = d(Y)$) and $\dim W > \dim Y$. Lemma~\ref{lem:special-min} gives $\nD(Z) \le \nD(W) < \nD(Y)$, so $Z$ is $\nD$-optimal in $X$ (Lean: \texttt{maximal\_special\_is\_deltaOptimal}). Finiteness follows from Theorem~\ref{thm:A}.
+
+(2) Every $\hdef$-optimum in $S$ is special, since enlarging with the same generic group leaves $d$ unchanged and cannot decrease $r$ (Lean: \texttt{partialOptimal\_in\_ambient\_is\_special}). Any numerically atypical special subvariety $Z \subsetneq S$ ($\hdef(Z) < \hdef(S)$) is contained in a proper $\hdef$-optimum $Z' \subsetneq S$ with $\hdef(Z') \le \hdef(Z)$ by maximizing dimension (Lean: \texttt{atypical\_contained\_in\_\allowbreak proper\_partialOptimal}). By Theorem~\ref{thm:A}, there are only finitely many proper $\hdef$-optima in $S$, so there are finitely many maximal numerically atypical special subvarieties and their union is proper closed algebraic.
+
+(3) For any fixed proper closed algebraic subset $B_0 \subsetneq S$, part~(1) applied to $B_0$ shows there are only finitely many maximal $S$-special subvarieties contained in $B_0$. For the singular-locus convention of the period image, apply Bakker--Brunebarbe--Tsimerman's algebraicity of the period image in the form~\cite[Theorem~3.29]{Khelifa2026}: the period map factors as a dominant algebraic morphism $f\colon S \to T$ followed by a closed definable analytic immersion of $T$ into the period space. Taking $B_0 = f^{-1}(\Sing T)$ covers the closure convention, while taking
+\[
+ B_0 = f^{-1}\bigl(\Sing T \cup \overline{T \setminus f(S)}\bigr)
+\]
+covers points where the constructible image fails to be a smooth locally closed analytic submanifold germ (since $f(S)$ contains a dense Zariski open of $T$, and Euclidean and Zariski closures of a constructible set coincide). Both sets are proper closed algebraic, covering~\cite[Remark~2.3]{BKU2024}.
+
+(4) In the pure case, if the typical locus is nonempty then~\cite[Theorem~3.9]{BKU2024} gives analytic density of the full Hodge locus; removing the proper closed atypical union leaves an analytically dense typical locus. In the mixed case, \cite[Theorem~1.4]{Khelifa2026} gives Zariski density of the typical locus whenever it is nonempty. If there is no typical component, the full Hodge locus is the finite union of maximal atypical special subvarieties.
+\end{proof}
+
+\subsection{Verification of the Restriction Hypothesis for Geometric Variations}
+\label{sec:geometric-consequences}
+
+\begin{proposition}[Geometric variations satisfy Definition~\ref{def:restriction}]\label{prop:geom-restriction}
+Let $S$ be a smooth connected complex quasi-projective variety. Any finite collection of smooth projective families (or complements of relative simple normal crossings divisors in smooth projective families) over $S$, in arbitrary cohomological degrees, and any rational subquotient variation of tensor constructions in their cohomology and Tate objects, satisfies the restriction hypothesis.
+\end{proposition}
+\begin{proof}
+Spread the base $S$, the projective families, the boundary strata, and the morphisms over a smooth integral parameter variety over $\kb$; the finitely many complex coefficients realize $S$ as a complex fiber over the generic embedding of the parameter function field into $\C$. Shrinking around the generic point preserves smoothness, projectivity, and the relative normal crossings condition, producing a total smooth base over $\kb$ with Betti, filtered de Rham, and \'etale realizations satisfying base change.
+
+To construct a PG presentation in cohomological degree $j$ over the generic point of the total base, replace the smooth quasi-projective fiber by a Jouanolou affine-space bundle (preserving cohomology) and take general affine hyperplane sections down to dimension $j$ (each restriction injective in degree $j$ by affine weak Lefschetz; if the fiber dimension is below $j$, the group vanishes). Spreading over a dense open and taking a smooth relative compactification with normal crossings by resolution of singularities in characteristic zero gives the generator presentation of~\cite[Section~6.4]{OpenAIZP2026} with the unit anchor. Direct sums and restriction to the complex fiber $S$ then place every complex subquotient variation inside the tensor category generated by the restricted PG system and Tate objects.
+\end{proof}
+
+\begin{remark}[Scope of descent]
+Theorem~\ref{thm:descend} controls optimal subvarieties, not every typical special component over $\kb$: a typical component can attain equality in the orbit-dimension inequality against its ambient space, in which case an algebraic enlargement does not force equality with the branch. Thus Theorem~\ref{thm:descend} does not assert that arbitrary Hodge classes in families are absolute Hodge.
+\end{remark}
+
+% ==============================================================================
+\section{Canonical Low-Level Quotient and Level-Three Algebraicity \texorpdfstring{(Proof of Theorem~\ref{thm:C})}{(Proof of Theorem C)}}
+\label{sec:level}
+% ==============================================================================
+
+\subsection{High-Degree Generation of Simple Graded Lie Algebras and Horizontal Motion}
+
+\begin{lemma}[High-degree generation]\label{lem:simple-gen}
+Let $\g$ be a simple Lie algebra in characteristic zero equipped with a $\Z$-grading having a nonzero component of absolute degree at least three. Then the components of absolute degree at least two generate $\g$. The same holds for a real simple Lie algebra whose complexification carries such a grading with complex conjugation exchanging opposite components.
+\end{lemma}
+\begin{proof}
+In the complex simple case, let $\aaa \subseteq \g$ be the Lie subalgebra generated by $\bigoplus_{|p| \ge 2} \g_p$, and let $\aaa^\perp$ be its Killing-orthogonal complement. The grading derivation is inner by a semisimple element with integral root values; placing it in a Cartan subalgebra and choosing the standard compact form from a root basis yields a compact conjugation reversing the grading and preserving $\aaa$. Because the Killing form is negative definite on the compact form, it is nondegenerate on $\aaa$, so $\g = \aaa \oplus \aaa^\perp$.
+
+Since the Killing form pairs opposite graded pieces $\g_p$ and $\g_{-p}$ nondegenerately and vanishes when $p+q \ne 0$, every element of $\aaa^\perp$ lies in $\g_{-1} \oplus \g_0 \oplus \g_1$. By invariance of the Killing form, $\aaa^\perp$ is an $\aaa$-submodule. Any homogeneous element $x \in \g_p$ with $|p| \ge 3$ sends $\g_{-1} \oplus \g_0 \oplus \g_1$ into $\bigoplus_{|r| \ge 2} \g_r \subseteq \aaa$, hence into $\aaa \cap \aaa^\perp = \{0\}$. Therefore the kernel $I = \{a \in \aaa : [a, \aaa^\perp] = 0\}$ contains $\bigoplus_{|p|\ge 3} \g_p \ne 0$, is closed under $[\aaa, -]$ by the Jacobi identity, and commutes with $\aaa^\perp$, so $I$ is a nonzero ideal of $\g$. Simplicity forces $I = \g$, hence $\aaa = \g$. (The entire argument from $\g = \aaa \oplus \aaa^\perp$ is formally verified in Lean as \texttt{GradedInvariantLie.high\_degree\_generates\_simple\_lie}.)
+
+For a real simple Lie algebra, apply this to each complex simple factor (which are permuted transitively by conjugation and preserved by the grading derivation). For a rational simple ideal, take a real factor of maximal level; any rational Lie subalgebra whose real extension contains that real factor contains the rational simple ideal, because the smallest rational subspace whose real extension contains the factor is a nonzero ideal.
+\end{proof}
+
+\begin{lemma}[Horizontal motion outside $E$]\label{lem:motion}
+For every $x \notin E$, in the Deligne splitting at $x$,
+\[
+ \ppp^{p,q} \subseteq \mm_x \otimes \C \qquad (p \le -2),
+\]
+where $\ppp = \Lie P$ and $\mm_x = \Lie M_x$. On each weight graded $\GrW_w \ppp$, the corresponding inclusion also holds for $q \le -2$.
+\end{lemma}
+\begin{proof}
+Choose a maximal irreducible closed subvariety $Z \ni x$ with the same Mumford--Tate group $M_Z = M_x$ in compatible frames; then $Z$ is $S$-special. By Lemma~\ref{lem:special-min}, $\nD(Z) \le \nD(S)$. A strict inequality would force $x \in E$ (by maximizing dimension among enlargements of defect $\le \nD(Z) < \nD(S)$). Hence $\nD(Z) = \nD(S)$, so
+\[
+ c = \codim_S Z = d(S) - d(Z)
+\]
+(Lean: \texttt{outside\_exceptional\_codim\_eq\_orbit\_drop}). Near a general smooth point of $Z$, the period map $F$ into $D = P(\C) F_0$ has $Z$ as the germ of the inverse image of $D' = M_Z(\C) F_0$ (as in Lemma~\ref{lem:special-min}).
+
+Take a $c$-dimensional disk transverse to $Z$. On it, the $c$ defining equations of $D'$ have an isolated zero. By stability of the positive local intersection number, for $g \in P(\C)$ sufficiently close to $1$ the disk still meets $g D'$. Since $(z, g) \mapsto g^{-1} F(z)$ is a submersion by transitivity of $P(\C)$, Sard's theorem yields a $g$ close to $1$ for which the intersection is transverse. Griffiths transversality then gives
+\[
+ F^{-1}\ppp_\C + \Lie(g M_Z g^{-1})_\C = \ppp_\C
+\]
+at the intersection flag. Since the horizontal subbundle is homogeneous, translating back by $g^{-1}$ and then inside $M_Z(\C)$ to the flag at $x$ preserves this equality (by the single-orbit property on a connected branch, including specialization). Because the Deligne splitting cocharacter at $x$ lies in $M_x = M_Z$, the equality is graded by first index, yielding $\ppp^{p,q} \subseteq \mm_x \otimes \C$ for all $p \le -2$. Complex conjugation on each pure weight graded gives the corresponding inclusion for $q \le -2$.
+\end{proof}
+
+\subsection{Construction of the Canonical Quotients \texorpdfstring{$Q$ and $Q_2$}{Q and Q2}}
+
+Recall from~\cite[Section~6.1]{OpenAIZP2026} that $\ppp = \Lie P$ has weights $\le 0$, $W_{-1}\ppp = \uu = \Lie U$, $G = P/U$ is the Mumford--Tate group of $\GrW \V$, and every rational quotient of $P$ is realized by a tensor subquotient variation whose point groups are the images of $M_x$.
+
+\begin{lemma}[Reductive image outside $E$]\label{lem:reduct}
+For every $x \notin E$, the image of $M_x$ in $G$ contains $L$. If $\Lie H_0$ has level at least three, then this image equals all of $G$.
+\end{lemma}
+\begin{proof}
+On weight zero, Lemma~\ref{lem:motion} supplies all pieces of absolute degree at least two, so Lemma~\ref{lem:simple-gen} shows that the image of $\mm_x$ in $\Lie G$ contains every rational simple ideal of level at least three (whose levels are constant on $S$ by $P(\C)$-conjugacy of cocharacters), hence contains $\Lie L$. If $\Lie H_0$ has level at least three, then $H_0 \subseteq L$; on $G/H_0$ the variation is constant after finite level by the fixed-part theorem, so every point group surjects onto $G/H_0$, hence onto $G$.
+\end{proof}
+
+Set $D = \uu/[\uu,\uu]$, a rational semisimple $G$-module split by the central weight. Let $B$ be the largest quotient of $D$ supported in Hodge types $(-1,0)$ and $(0,-1)$ in weight $-1$ and $(-1,-1)$ in weight $-2$, and zero in all other weights (formed by retaining the corresponding isotypic components at a generic flag). The action of $L$ on $B$ is trivial: any representation of a simple level-$\ge 3$ ideal into $\End(B_{-1})$ (level $\le 1$) or $\End(B_{-2})$ (level $0$) has nontrivial kernel and therefore vanishes (Lean: \texttt{simple\_graded\_hom\_to\_low\_level\_eq\_zero}).
+
+Divide $P$ first by the subgroup of $U$ mapping to $\ker(D \to B)$ under abelianization. The resulting group has a normal Levi copy of $L$ acting trivially on $B$ (independent of the choice of Levi since Levis are unipotently conjugate). Dividing out this copy of $L$ produces $Q \simeq B \rtimes (G/L)$. Every quotient with reductive level $\le 2$ and abelian unipotent radical of the allowed types kills at least the same subgroups, establishing maximality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(1)]
+Every proper $\nD$-optimum lies in $\HL(\V)$, and any drop in $Q$ reflects an actual drop in $P$, so $E \cup \HL(\V_Q) \subseteq \HL(\V)$. Conversely, suppose $x \notin E$ and $M_x$ maps onto $Q$. By Lemma~\ref{lem:reduct}, $M_x$ maps onto $G$, so the image $D'$ of $\uu \cap \mm_x$ in $D$ is a $G$-submodule. By Lemma~\ref{lem:motion}, on each pure weight graded, the quotient $D/D'$ can have only Hodge types $(p,q)$ with $p+q \le -1$, $p \ge -1$, and $q \ge -1$, which are precisely $(-1,0)$, $(0,-1)$, and $(-1,-1)$ (Lean: \texttt{allowed\_negative\_hodge\_types}). Thus $D'$ contains $\ker(D \to B)$. On the other hand, since $M_x$ maps onto $Q$ and $M_x \cap U = R_u(M_x)$ maps onto $R_u(Q) = B$, $D'$ surjects onto $B$. Hence $D' = D$. By the nilpotent Lie algebra Frattini theorem (Lean: \texttt{nilpotent\_subalgebra\_surj\_abelianization\_eq\_top}), a Lie subalgebra of $\uu$ surjecting onto $\uu/[\uu,\uu]$ equals all of $\uu$, so $M_x = P$ and $x \notin \HL(\V)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(2a)]
+In a rational Levi splitting, write the negative weights of $\ppp$ as $\uu_{-j}$ and split each into allowed and unwanted isotypic components as above. Kill all weights $\le -3$, the unwanted components in weights $-1$ and $-2$, and their brackets with $\uu$; this is the smallest normal unipotent subgroup imposing the allowed type condition on the radical, independent of the Levi by normality and conjugacy. Again $L$ acts trivially on the surviving radical, so dividing out its canonical Levi copy yields $Q_2$, whose reductive quotient is constant by Lemma~\ref{lem:reduct} and the fixed-part theorem.
+
+For $x \notin E$, $M_x$ surjects onto $G$; lift a Levi of $M_x$ to obtain a common rational Levi. In this grading, $\mm_x$ contains all unwanted components by Lemma~\ref{lem:motion} and complete reducibility. For brackets, the only case needing inspection is the bracket of an unwanted weight-$-1$ component with an allowed weight-$-1$ component: its projection onto a $(-1,-1)$ Tate component vanishes, because a nonzero pairing of two weight-$-1$ types into $(-1,-1)$ forces both factors to lie in $\{(-1,0),(0,-1)\}$ (Lean: \texttt{unwanted\_weight\_neg1\_no\_tate\_bracket}). Brackets of two unwanted components already lie in $\mm_x$. Hence $M_x$ contains $\ker(\pi\colon P \to Q_2)$, giving $M_x = \pi^{-1}(\pi(M_x))$.
+\end{proof}
+
+\subsection{The Algebraic Detection Map \texorpdfstring{$f\colon S \to A \times \Gm^b$}{f: S -> A x Gm}}
+
+Assume now that $\Lie H_0$ has level at least three. Then $H_0$ acts trivially on $B$, so the graded variation on $B = B_{-1} \oplus B_{-2}$ is constant after finite level: $B_{-1}$ is a polarizable rational Hodge structure of abelian type, and $B_{-2}$ is a sum of Tate lines $\Q(1)$. If $H_0 = G^{\mathrm{der}}$, then the group acting on $B_{-1}$ is a torus, so the corresponding abelian variety $A$ has CM.
+
+The affine action $(u,g)(v,t) = (gv + tu, t)$ of $Q = B \rtimes (G/L)$ on $B \oplus \Q$ defines an extension of the constant $\Q(0)$ by $B$ whose monodromy consists of lattice translations. Choosing a split full lattice $\Lambda \subset B$ containing all monodromy translations defines a holomorphic period map
+\[
+ f\colon S \longrightarrow B_\C / (F^0 B_\C + \Lambda) = A(\C) \times (\C^\times)^b,
+\]
+lifting $1$ into $F^0$ in flat coordinates modulo $F^0 B_\C$ (and applying $z \mapsto \exp(2\pi i z)$ in Tate lattice units).
+
+\begin{lemma}[Algebraicity of $f$]\label{lem:f-alg}
+The holomorphic map $f\colon S \to A \times \Gm^b$ is algebraic.
+\end{lemma}
+\begin{proof}
+Work in a smooth projective normal crossings compactification $\overline{S}$ of $S$. On each single-weight extension, monodromy residues act trivially on the graded pieces, and admissibility makes the limiting Hodge filtration surject in degree zero onto the upper graded line, so $1$ lifts holomorphically across the boundary in the canonical extension. For the weight-$-1$ extension, every boundary monodromy logarithm $N$ vanishes: its relative weight filtration equals the original weight filtration (since it induces the centered trivial filtrations on the grades), yet $N$ must lower weight by two. Thus the map to $A$ extends holomorphically across $\overline{S}$. On each Tate coordinate with translation monodromies $a_j \in \Z$, the flat lift has the canonical-extension form $z = h + \sum_j a_j \log(t_j)/(2\pi i)$ with $h$ holomorphic and $t_j$ boundary equations, so $\exp(2\pi i z)$ is meromorphic across $\overline{S}$. By GAGA on the projective compactification $\overline{S}$, the extended map and meromorphic functions are algebraic, hence $f$ is regular on $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}(2b) and~(3)]
+Write $R = G/L$. Every point group projects onto $R$ by constancy, so the intersection of its image in $Q$ with $B$ is an $R$-submodule $B'$, proper iff $B' \ne B$. Choosing a simple $R$-quotient $W$ of $B/B'$, the image of $M_x$ in $W \rtimes R$ is a rational Levi, hence a $W(\Q)$-translate of the distinguished Levi, which holds iff the extension projected to $W$ splits over $\Q$---equivalently, iff the projected value of $f(x)$ is torsion in the corresponding simple abelian quotient (for $W \subset B_{-1}$) or $\Gm$ (for $W \subset B_{-2}$). Combining with Theorem~\ref{thm:C}(1) proves~(2b).
+
+Suppose now $x \notin E$ lies in $\HL(\V)$ and pick such a simple quotient $W$ killing $B'$. Using the transverse intersection of Lemma~\ref{lem:motion} and projecting flag orbits to $W \rtimes R$, the large orbit maps submersively onto the quotient orbit, which fibers over the pure $R$-orbit with fibers $W_\C/F^0 W_\C$, while the small orbit projects onto a conjugate Levi section. Because the pure variation is constant, the period map is vertical in this quotient, so transversality forces the differential of $\lambda f$ to span the entire vertical tangent space $W_\C/F^0 W_\C$; hence $\lambda f$ is dominant. Conversely, any dominant $\lambda f$ has Zariski-dense torsion preimage because torsion points are Zariski dense in both abelian varieties and $\Gm$. When $\V$ satisfies the restriction hypothesis, $E$ is proper closed algebraic by Theorem~\ref{thm:A}, proving~(3); in the pure case $B = 0$, so $\HL(\V) = E$.
+\end{proof}
+
+% ==============================================================================
+\section{Unconditional Counterexamples to the Torus-Only Criterion \texorpdfstring{(Proof of Theorem~\ref{thm:D})}{(Proof of Theorem D)}}
+\label{sec:counterexamples}
+% ==============================================================================
+
+\subsection{The Missing CM Directions and the General \texorpdfstring{$T \times C$}{T x C} Counterexample}
+
+In version~2 of~\cite{Khelifa2026}, Theorems~10.2 and~10.3 assert that for a level-$\ge 3$ variation whose graded monodromy equals the derived group, all residual Hodge-locus motion outside the atypical locus is forced into Tate directions $\ppp^{-1,-1}$. The gap occurs in~\cite[Lemma~10.7]{Khelifa2026}: while a rational character of a reductive group kills the Hodge circle, the intersection of kernels of rational characters can be strictly larger than the derived group. Specifically, for $T_K = \Res_{K/\Q}\Gm$ with $K = \Q(\sqrt{-d})$ imaginary quadratic ($d > 0$), $T_K$ is abelian (trivial derived group), yet its rational characters are powers of the norm $\mathrm{Nm}_{K/\Q}$, whose kernel is the norm-one torus $x^2 + d y^2 = 1$ containing the Hodge circle of a CM elliptic curve and infinitely many rational points $((1-dt^2)/(1+dt^2), 2t/(1+dt^2))$ (Lean: \texttt{imaginary\_quadratic\_torus\_comm}, \texttt{norm\_one\_torus\_rational\_points}, \texttt{norm\_one\_torus\_nontrivial}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(1)]
+Let $\LL$ be the admissible variation of the family of one-motives $[1 \mapsto z]$ on $C$ (the identity normal function, lifting $z$ to $H_1(C,\C)/F^0$ with lattice translations acting on the lift of $1$). Its associated graded has abelian Mumford--Tate group (a torus), so the joint reductive derived group of $\V = \operatorname{pr}_1^*\HH \oplus \operatorname{pr}_2^*\LL$ projects isomorphically onto the derived group of $\HH$, preserving both the level-$\ge 3$ hypothesis and equality with graded monodromy. The unipotent radical of $M_S$ is exactly the translation group $H_1(C,\Q)$ (upper bound from direct-sum and extension filtrations; lower bound from the two independent monodromy translations on $C$), so $\ppp^{-1,-1} = 0$.
+
+At any torsion point $z \in C_{\mathrm{tors}}$, the extension splits rationally, so the generic Mumford--Tate group on $T \times \{z\}$ is a rational translate of a Levi while the pure group on $T$ is unchanged. The complex flag orbit drops in dimension by exactly one, while the slice has codimension one in $S = T \times C$ and its elliptic period map is locally open; at a general smooth image point of $T$, the slice is a transverse codimension-one special subvariety at neat level (where neatness merely passes to an isogeny on $C$). Taking $\HH$ to be primitive third cohomology of smooth quintic threefolds already contradicts the first alternative of~\cite[Theorem~1.19, Corollary~10.4]{Khelifa2026}.
+\end{proof}
+
+\subsection{Compact Projective Base via a Rank-\texorpdfstring{$5$}{5} Hypergeometric Variation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}(2)]
+Set $\zeta = e^{2\pi i/11}$ and $K = \Q(\zeta + \zeta^{-1})$ (totally real of degree~$5$). Let $A$ and $B$ be the $5 \times 5$ companion matrices of the monic polynomials $f(X) \in \OO_K[X]$ and $-f(-X)$ with root sets
+\[
+ R = \{1, \zeta, \zeta^{-1}, \zeta^2, \zeta^{-2}\},\qquad -R,
+\]
+respectively. Both preserve $\OO_K^5$ and have finite orders ($11$ and $22$). Because $A$ and $B$ are companion matrices of $f(X)$ and $-f(-X)$ with $f(0) = -1 \ne 0$, their ratio $A^{-1}B$ differs from $I_5$ only in the last column with diagonal entry $-1$, satisfies $(A^{-1}B)^2 = I_5$, and has $\det(A^{-1}B) = -1$ (verified algebraically for arbitrary monic quintics in Lean as \texttt{companion5\_mul\_ratio}, \texttt{companionRatio5\_sq}, \texttt{companionRatio5\_det}); hence $A^{-1}B$ is a reflection of order~$2$. Assign local monodromies $A$, $A^{-1}B$, $B^{-1}$ to $\PP^1 \setminus \{0,1,\infty\}$.
+
+At every real embedding of $K$, this is an irreducible hypergeometric system with the indicated spectra by~\cite[Propositions~2.1--2.4]{Fedorov2018}, carrying a complex polarizable variation unique up to grading shift~\cite[Proposition~2.6]{Fedorov2018}. Since the matrices are real and the rank~$5$ is odd, centering the grading gives a real weight-zero variation $\bigoplus_p H^{p,-p}$ with a flat real symmetric polarization alternating in sign as $(-1)^p$. Its invariant line is unique by absolute irreducibility; solving the linear invariance equations over $K$, scaling by an element of $K$ with the required real signs via weak approximation, taking trace, and clearing denominators yields an integral polarization on the restriction-of-scalars lattice for which $K$ acts by $(0,0)$-endomorphisms.
+
+At the identity embedding, the exponents of $R$ in $[0,1)$ are $0, \tfrac{1}{11}, \tfrac{2}{11}, \tfrac{9}{11}, \tfrac{10}{11}$, while those of $-R$ are $\tfrac{7}{22}, \tfrac{9}{22}, \tfrac{11}{22}, \tfrac{13}{22}, \tfrac{15}{22}$, all five lying strictly inside $(\tfrac{2}{11}, \tfrac{9}{11})$. Fedorov's interlacing function~\cite[Theorem~1]{Fedorov2018} evaluates to $3 - k \in \{2, 1, 0, -1, -2\}$ for $1 \le k \le 5$, so the Hodge numbers are $(1,1,1,1,1)$ in degrees $(-2,-1,0,1,2)$ and the polarization has signature $(3,2)$ (Lean: \texttt{fedorov\_exponents\_interlaced}, \texttt{fedorov\_rho\_values}, \texttt{hypergeom\_hodge\_numbers\_and\_signature}). In particular, monodromy is infinite (a finite irreducible group would preserve a positive definite form on the unique invariant line), and in $\bigwedge^2$ of the standard representation the summand $H^{2,-2} \wedge H^{1,-1}$ has type $(3,-3)$, proving level~$3 \ge 3$ (Lean: \texttt{hypergeom\_level\_three\_wedge}).
+
+We verify that the connected Zariski closure over $\C$ in each embedding is $\SO_5$. Since the full closure is irreducible, its identity component is reductive and its isotypic components are permuted transitively. In prime dimension~$5$, failure of irreducibility would force either a scalar connected action (impossible by orthogonality and infinitude) or five lines permuted transitively (impossible since $A$ has order~$11$ and $B$ has order~$22$, so $A$ would act trivially on $5$ lines and $B$ by order dividing~$2$, contradicting transitivity). Let $v$ be a nonisotropic axis normal to the reflecting hyperplane of $A^{-1}B$ and $\lfrak \subseteq \mathfrak{so}_5$ the Lie algebra of the connected closure. Because the reflection normalizes $\lfrak$, the subspace $\C v + \lfrak v$ is $\lfrak$-invariant (proved for arbitrary skew-symmetric subalgebras in Lean as \texttt{reflection\_axis\_invariance}). Irreducibility forces $\lfrak v = v^\perp$, and bracketing the odd skew operators generates all of $\mathfrak{so}_5$.
+
+Thus the connected rational monodromy lies in $\Res_{K/\Q}\SO(Q_K)$ with full projections to all five simple $B_2$-factors. To rule out any diagonal graph isomorphism between two factors: type $B_2$ has no outer diagram automorphisms, so any graph isomorphism normalized by the full monodromy would identify the actions of $A$ in two embeddings up to a scalar (which must be $1$ by orthogonality and determinant), forcing equal traces. However, the trace $1 + \zeta^j + \zeta^{-j} + \zeta^{2j} + \zeta^{-2j}$ agrees for two units $j \in (\Z/11\Z)^\times$ only when their exponent sets coincide, and the stabilizer of $\{\pm 1, \pm 2\}$ in $(\Z/11\Z)^\times$ is $\{\pm 1\}$ (Lean: \texttt{zmod11\_exponent\_set\_stabilizer}). Hence all five real traces are pairwise distinct, so the connected monodromy is the entire $\Res_{K/\Q}\SO(Q_K)$. Because the generic Mumford--Tate group preserves the $K$-action and trace polarization, it also lies inside $\Res_{K/\Q}\SO(Q_K)$, giving equality with the generic derived group.
+
+Finally, take a torsion-free congruence level cover killing the finite local monodromies $A$, $A^{-1}B$, $B^{-1}$ and let $T$ be its smooth projective compactification. The variation extends across the punctures with unchanged connected monodromy and generic Hodge data. On the smooth projective variety $S = T \times C$, there is no boundary and no dominant regular map to $\Gm$, yet Theorem~\ref{thm:D}(1) still produces Zariski-dense transverse codimension-one special slices $T \times \{z\}$ ($z \in C_{\mathrm{tors}}$), contradicting the second alternative of~\cite[Theorem~1.19, Corollary~10.5]{Khelifa2026} as well.
+\end{proof}
+
+% ==============================================================================
+\section{Pointwise Discrepancy Rank and the Mumford--Tate Period Conjecture \texorpdfstring{(Proof of Theorem~\ref{thm:E})}{(Proof of Theorem E)}}
+\label{sec:pointwise}
+% ==============================================================================
+
+Work over $k = \kb \subset \C$ with a PG system on $S/k$ (Tate line included, finite level taken) and algebraic frame charts as in~\cite[Theorem~7.6]{OpenAIZP2026}. Fix an ordinary complex point $p = (x, c(x), w) \in \Gamma$, with $D = \Loc_k(p)$ and $X = \Loc_k(x)$.
+
+Because failure of smoothness of $D$ or drop in the rank of $\Omega|_{TD}$ is a proper closed condition over $k$, $D$ is smooth at $p$ and $\Omega|_{TD}$ has generic rank $r$ there. On an analytic patch of a $k$-open containing $p$, $\Phi|_D$ has constant rank $r$, so its fiber $D \cap \Gamma$ at $1$ is smooth of dimension $s = \dim D - r$. Pick $s$ ambient coordinates $t_1, \ldots, t_s$ whose differentials restrict to a dual basis of $\ker(\Omega|_{T_p D})$. Linear algebra with a nonvanishing minor yields rational vector fields $V_1, \ldots, V_s$ over $k$ on an open of $D$ containing $p$ such that $V_j \in TD$, $\Omega(V_j) = 0$, and $V_j t_i = \delta_{ij}$. After an affine rescaling over $k$, parameterize a patch of $D \cap \Gamma$ by a holomorphic map $b(t)$ extending past a closed polydisk on which all denominators of the $V_j$ stay bounded away from zero, and choose a smaller open polydisk containing $p$ in its image.
+
+\begin{lemma}[Borel--Cantelli derivative selection]\label{lem:bc-select}
+For almost every ordinary parameter $t$ in the smaller box (with respect to complex or real Lebesgue measure), there is a constant $h_0$ such that for every rational $h > h_0$, all sufficiently large integers $N$ (depending on $t$ and $h$), and every polynomial $P$ over $k$ of budget at most $N$,
+\begin{equation}\label{eq:bc}
+ |P(b(t))| < e^{-N^h} \quad\Longrightarrow\quad |(V_j P)(b(t))| \le e^{-N^h/8} \qquad (1 \le j \le s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $s = 0$ is vacuous. For large $N$, counting integral minimal polynomials and root choices bounds the number of polynomials of budget $N$ by $\exp(N^C)$ for a fixed $C > 0$; after increasing $C$, substitution and Cauchy estimates bound $|P\circ b|$ and its first two derivatives on a margin polydisk by $\exp(N^C)$. Fix any rational $h > C$ and put $\tau = \exp(-N^h)$. Along real lines in the $j$-th parameter, cover the box by $O(\tau^{-1/4})$ intervals of length at most $\tau^{1/4}$. If an interval contains a violation of~\eqref{eq:bc}, projecting $P \circ b$ onto the real direction of its derivative there yields projected derivative $> \tau^{1/8}/2$ throughout the interval for large $N$, so the sublevel set $\{|P\circ b| < \tau\}$ has length at most $4\tau^{7/8}$ on that interval (Lean: \texttt{mvt\_projected\_derivative\_sublevel\_diam}). Integrating over the remaining coordinates and summing over $P$ and $j$ bounds the total violation measure at level $N$ by $O(\exp(N^C)\tau^{5/8}) = O(\exp(N^C - \tfrac{5}{8} N^h))$, which is summable in $N$ for every $h > C$ (formally verified in Lean as \texttt{borel\_cantelli\_summable}). Apply Borel--Cantelli and intersect over the countable set of rational $h > C$; holomorphy identifies the real-direction derivatives with $V_j P$.
+\end{proof}
+
+Now work in setting~U of~\cite[Sections~7.1--7.6]{OpenAIZP2026} with an arbitrary positive infinite scale $u$ and a standard integer $g > h_0$. Pick an ordinary $a = b(t)$ satisfying Lemma~\ref{lem:bc-select} (or $a = p$ if $s = 0$). Then every low polynomial $P$ satisfies
+\[
+ P(a)\ \text{negligible} \quad\Longrightarrow\quad (V_j P)(a)\ \text{negligible for all } 1 \le j \le s,
+\]
+applying~\eqref{eq:bc} by transfer at $N = \lfloor u \rfloor$ for a standard rational $h > g$ with $|P(a)| < \exp(-u^h)$. Apply~\cite[Theorem~7.6(ii)]{OpenAIZP2026} to $a$ to obtain a graph representative $q$ with gap and the same residue as $a$. Let $Y$ be the exact low locus of $q$ and $X'$ that of its base projection; \cite[Theorem~7.6(ii)]{OpenAIZP2026} gives $\Omega_q(T_q Y) = \Lie(M_{X'})_\C$ internally. Because $D$ is defined by standard equations over $k$ and $a \in D$, gap forces $q \in D$ and hence $Y \subseteq D$, and the ordinary margins place $q$ on the same parameterized branch $b$.
+
+\begin{lemma}[Restoration of the ordinary locus]\label{lem:whole-locus}
+The low locus $Y$ equals the internal extension of $D$.
+\end{lemma}
+\begin{proof}
+Take low polynomial equations cutting out $Y$ smoothly at $q$ (\cite[Lemmas~7.2--7.3]{OpenAIZP2026}). Every such $P$ is negligible at $a$, hence $V_j P$ is negligible at $a$ and therefore at $q$. Clearing the nonnegligible denominators of $V_j$, gap and low genericity force $V_j P$ to vanish identically on $Y$ near $q$, so every $V_j$ is tangent to $Y$ on an open neighborhood of $q$. By local uniqueness of internal analytic integral curves, the successive flows of the $V_j$ through $q$ (parameter translations along $b$) stay in $Y$, so $Y$ contains an open (possibly infinitesimal) piece of $b$. By the internal identity theorem on the connected parameter polydisk, the global affine defining equations of $Y$ vanish on the whole patch, hence at the standard point $p$. (When $s = 0$, $q = p$ already.)
+
+By definition of $D = \Loc_k(p)$, every polynomial over $k$ (with no degree bound) vanishing at $p$ vanishes on $D$. Transferring this assertion to internal polynomials over the internal algebraic numbers and applying it to the equations of $Y$ gives $D \subseteq Y$, hence $Y = D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+(1) By Lemma~\ref{lem:whole-locus}, projection gives $X' = X$ internally, so $\Omega_q(T_q D) = \Lie(M_X)_\C$ internally at $q$. Because $\Omega$ and $TD$ are algebraic over $k$ and $\Lie(M_X)$ is rational, the inclusion $\Omega(TD) \subseteq \Lie(M_X)_\C$ holds generically on $D$ (since $q$ is low generic), hence at $p$, with the same generic rank $r = \dim M_X$. Therefore $\Omega_p(T_p D) = \Lie(M_X)_\C$, and constant rank gives $\td_k k(x,c(x),w) = \dim D = \dim M_X + \dim_p(D \cap \Gamma)$ (Lean: \texttt{theorem\_E\_pointwise\_rank\_and\_measure}). Every algebraic equation over $k$ through $p$ contains $D$, and $D$ itself is cut out by finitely many equations over $k$, so $p$ is isolated on $D \cap \Gamma$ iff $\dim_p(D \cap \Gamma) = 0$, iff $\td_k k(x,c(x),w) = \dim M_X$.
+
+(2) For an algebraic point $x \in S(k)$ without extra coordinates $w$, \cite[Theorem~7.6(i)]{OpenAIZP2026} makes the comparison of every rational Hodge vector internal algebraic, hence ordinary algebraic by transfer. The finite detecting tensor constructions of~\cite[Lemma~6.1]{OpenAIZP2026} cut out the connected comparison coset $c(x) M_x$ over $k$, which contains $D$. Since the base is fixed and $p$ is isolated on $\Gamma$, part~(1) gives $\dim D = \dim M_x = \dim(c(x) M_x)$, forcing $D = c(x) M_x$.
+
+(3) For any $a = b(t)$ satisfying Lemma~\ref{lem:bc-select} and any infinite scale $u$, Lemma~\ref{lem:whole-locus} yields $a \in D = Y$, so $a$ itself has gap (\cite[Lemma~7.5]{OpenAIZP2026}). If the power bound failed for every finite exponent, there would exist budgets $B_j \ge 2$ and polynomials $P_j$ of budget $B_j$ with $0 < |P_j(a)| < \exp(-B_j^j)$ for all $j \in \N$. Passing to an infinite $j$ in the enlargement and setting $u = B_j^{\sqrt{j}}$, we have $B_j \le u^\varepsilon$ for every standard $\varepsilon > 0$ and $u^g < B_j^j$ for every standard $g > 0$ (verified in Lean as \texttt{gap\_scale\_exponent\_comparison}), so $P_j$ is low and $P_j(a)$ is nonzero yet negligible at precision $g$, contradicting gap.
+\end{proof}
+
+% ==============================================================================
+\section{Cusp Norm Bound and Polynomial Mixed Zilber--Pink \texorpdfstring{(Proof of Theorem~\ref{thm:F})}{(Proof of Theorem F)}}
+\label{sec:polynomial}
+% ==============================================================================
+
+\subsection{Unconditional Linear-in-\texorpdfstring{$Q$}{Q} Cusp Norm Bound and Degree Sum}
+
+\begin{lemma}[Uniform cusp norm bound]\label{lem:short}
+Let $\V$ be an admissible integral graded-polarizable variation of mixed Hodge structure on $S$, with flat integral polarization $Q$ on $\GrW_0$ positive on Hodge classes. In every flat sector marking in normal crossings charts, uniformly over the sector, every integral Hodge vector $v \in W_0 \cap F^0$ satisfies
+\[
+ |v|_\infty \le C\bigl(1 + Q(\bar{v}, \bar{v})\bigr).
+\]
+In the pure weight-zero case, the bound holds for every integral vector fixed by the Weil operator.
+\end{lemma}
+\begin{proof}
+First treat pure weight zero. Let $h$ be the positive definite Hodge metric on the real space, so $h(v, \cdot) = Q(v, \cdot)$ for a self-dual vector, and put $R^2 = h(v, v)$ (with $R \ge 1$ when $v \ne 0$). On a lifted bounded angular sector, the pure period map lands in a finite union of Siegel sets (\cite[Proposition~5.3]{BBKT2023}). Passing to the Weil operator via~\cite[Theorem~3.3]{BGST2023} gives finitely many rational bases $\{e_i\}$ and a uniform constant $C_0$ such that for each metric one of these bases satisfies, with $G_{ij} = h(e_i, e_j)$ and $d_i^2 = G_{ii}$,
+\[
+ |G_{ij}| \le C_0 d_i^2,\qquad d_i^2 \le C_0 d_j^2 \quad (i < j),\qquad \prod_i d_i^2 \le C_0 \det G.
+\]
+The correlation matrix $M_{ij} = G_{ij}/(d_i d_j)$ is symmetric positive definite with trace equal to the rank $n$ and determinant $\det G / \prod_i d_i^2 \ge C_0^{-1} > 0$, so every eigenvalue is bounded below by $\lambda_{\min} \ge (C_0 n^{n-1})^{-1} > 0$ (Lean: \texttt{eigenvalue\_lower\_bound\_from\_trace\_det}). Writing $v = \sum_i x_i e_i$, we have $\lambda_{\min} \sum_i (d_i x_i)^2 \le R^2$.
+
+Fix a denominator $D > 0$ so that $Q(v, e_i) \in D^{-1}\Z$ for all integral $v$ and all $i$. Call an index $i$ \emph{short} if $d_i < (2 D R)^{-1}$, and \emph{long} otherwise. On every long index, $|x_i| \le (2 D / \sqrt{\lambda_{\min}}) R^2$ (Lean: \texttt{siegel\_long\_index\_bound}). On every short index $i$, Cauchy--Schwarz gives
+\[
+ |Q(v, e_i)| = |h(v, e_i)| \le R d_i < \frac{1}{D},
+\]
+which forces $Q(v, e_i) = 0$ by integrality (Lean: \texttt{short\_index\_integrality\_vanishing}), i.e., $\sum_j G_{ij} x_j = 0$. Dividing each short row by $d_i^2$ (equivalently scaling the short principal block to the corresponding principal minor of the correlation matrix, whose eigenvalues are bounded below by $\lambda_{\min}$ while the rescaled off-diagonal entries are uniformly bounded by symmetry and the reduction bounds $d_j^2 \le C_0 d_i^2$ for $j < i$) and solving for the short coordinates in terms of the long coordinates gives $|x_i| \le C' R^2$ on all short indices as well (Lean: \texttt{siegel\_short\_index\_bound}).
+
+In mixed weights, a Hodge vector $v \in W_0 \cap F^0$ is the image of $1$ under a morphism $\Z(0) \to \V$, so the functorial $\mathfrak{sl}_2$-splitting carries $\bar{v}$ to $v$. Because the $\mathfrak{sl}_2$-splitting is uniformly bounded on the sector by Brosnan--Pearlstein~\cite[Theorems~3.11 and~5.4]{BBKT2023}, applying the pure bound to $\GrW_0$ yields $|v|_\infty \le C(1 + Q(\bar{v}, \bar{v}))$.
+\end{proof}
+
+\begin{remark}[Sharpness]\label{rem:elliptic-sharp}
+Linear growth in $Q(\bar{v}, \bar{v})$ is already sharp for elliptic curves: in $\Sym^2 H^1(E_\tau)(1)$ at $\tau = i\sqrt{N}$, the integral $(0,0)$-vector $(e + \tau f)(e + \bar{\tau} f) = e^2 + N f^2$ (Lean: \texttt{elliptic\_cusp\_sharpness}) has coordinate $N$ and polarization a fixed positive multiple of $N$.
+\end{remark}
+
+\begin{proposition}[Polynomial degree sum for bounded-norm Hodge loci]\label{prop:gather}
+For fixed embedded $S$ and fixed list format of maximum total rank $r$, the sum of degrees of distinct irreducible closed algebraic subvarieties which, on some nonempty smooth analytic patch, are local components of the Hodge locus of some list of norm bound $L \ge 1$ is $O((1+L)^r)$.
+\end{proposition}
+\begin{proof}
+Transporting a list along the universal cover of $Y_{\mathrm{sm}}$ preserves its norm and continues the Hodge equations by the identity theorem; the local component property holds outside countably many lower-dimensional analytic intersections on countably many coordinate balls. For any finite collection of distinct $Y$ of a single dimension $k$, a general codimension-$k$ linear section cuts each $Y$ in $\deg Y$ smooth points disjoint from the others and from the countable exceptional sets. In a sector at each point, the linear section and marked Hodge equations have an isolated intersection. Because the local period flags are definable in $\R_{\mathrm{an},\exp}$~\cite{BBKT2023}, varying the list entries and linear section as real parameters forms a single definable family, so o-minimal cell decomposition uniformly bounds the number of isolated points per fiber. Lemma~\ref{lem:short} leaves $O((1+L)^r)$ integral lists per sector; summing over the finitely many sectors and dimensions yields $O((1+L)^r)$.
+\end{proof}
+
+In the mixed Shimura setting, pass to the smooth finite-level cover of~\cite[Proposition~2.6, Section~6]{OpenAIZP2026} (where the period map is a local open embedding into the complex flag orbit, so $a(A) = d(A)$).
+
+\begin{lemma}[Smooth branch of the special closure]\label{lem:branch}
+At any smooth point $b \in A_{\mathrm{sm}}$ (even if $b$ carries extra Hodge classes), the equations that a detecting list for $A$ be Hodge cut out a smooth analytic branch of $S_A$ of dimension $a(A)$ with differential of rank $\dim S - a(A)$.
+\end{lemma}
+\begin{proof}
+Using the Betti flag $F$ as local coordinate in the ambient flag orbit, $M_A(\C) F(b)$ has dimension $a(A)$ and satisfies all detecting equations. Linearizing $T \in \Lie P_\C$ on a $(0,0)$-vector $v$ gives $Tv \in F^0$; decomposing $T$ by first index of the Deligne splitting at $b$, the negative components must annihilate every $v$, hence lie in $\Lie M_A$, while nonnegative components fix $F(b)$. This gives rank $\dim S - a(A)$, so independent rows cut out a smooth germ equal to the $M_A(\C)$-orbit. Every point of this germ has group stabilizing the list and orbit dimension $\le a(A)$, so the germ is covered by countably many closed special subvarieties of dimension $\le a(A)$; Baire category and the identity theorem place it in a single one, which contains $A$ and must equal $S_A$ by minimality and dimension.
+\end{proof}
+
+Combining Proposition~\ref{prop:gather} and Lemma~\ref{lem:branch} immediately proves Theorem~\ref{thm:F}(1) (including the $O((1+L)^r)$ sum of degrees over distinct special closures $S_A$ of norm bound $L$).
+
+\subsection{Polynomial Arithmetic Bounds in Mixed Shimura Varieties \texorpdfstring{(Proof of Theorem~\ref{thm:F}(2))}{(Proof of Theorem F(2))}}
+
+\begin{proposition}[Polynomial consequences of finite-precision comparison]\label{prop:arith}
+Assuming~\cite[Theorem~7.6]{OpenAIZP2026}, in fixed charts on the smooth cover $S$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For any irreducible locally closed $A$ of complexity $\le B$, detecting lists can be chosen with integer entries bounded in absolute value by $\pp$ in any sector marking at a smooth point.
+\item For any algebraic point $b$ and polynomial $P$ of joint complexity $\le B$, either $P(b, c(b)) = 0$ or $|P(b, c(b))| \ge 2^{-\pp}$; the $\kb$-locus of $c(b)$ is the connected comparison torsor $c(b) M_b$, cut out by equations of complexity $\pp$.
+\item Every optimum $Z \in \OO(X)$ of an input $X$ of complexity $B$ has Chow complexity $\pp$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In setting~U of~\cite[Section~7.1]{OpenAIZP2026}, a quantity $D \ge 2$ satisfies $D \le \pp$ iff there is no infinite scale $u = D$ at which $B \le \spow$. (1) Take $u = D$ to be the least entry bound (or torsor complexity); \cite[Theorem~7.6(i)]{OpenAIZP2026} yields $\spow$ rational bases, and clearing a fixed number of denominators contradicts $u = D$.
+
+(2) If $-\log|P(b,c(b))|$ exceeds all standard powers of $B$, set $u = -\log|P(b,c(b))|$ with precision exponent $g = 0$. Coordinates of $b$ and $c(b)^{\pm 1}$ are moderate; \cite[Theorem~7.6(ii)]{OpenAIZP2026} yields a graph representative with gap having the same residue, whose base coordinates must still equal $b$ by gap applied to differences from $b$. Thus the representative is the original point, contradicting the nonzero negligible value $P(b,c(b))$. Keeping $b$ standard at any infinite scale shows that $(b, c(b))$ has gap and its residue low locus inside the torsor has dimension $\ge \dim M_b$ by the submersion of~\cite[Theorem~7.6(ii)]{OpenAIZP2026}; connectedness of $M_b$ forces equality with $c(b) M_b$.
+
+(3) Each optimum $Z$ is a component of $X \cap S_Z$, hence algebraic over $\kb$. Let $D_Z \ge 2$ be its Chow complexity. If $D_Z$ exceeds all standard powers of $B$, pick a smooth algebraic chart point $b \in Z$ of complexity polynomial in $D_Z$ and $B$ as in~\cite[Section~8.1]{OpenAIZP2026}, let $H$ be the least detecting entry bound there, and set $u = \max(D_Z, H)$. Then $X$ is low and the detecting entries are low as coefficients ($\log H \le \log u$). Applying~\cite[Lemmas~8.2--8.3]{OpenAIZP2026} on an $s$-dimensional horizontal graph patch ($s = \dim Z$) gives a point $p$ with residue low locus $T$ and base locus $Y \subseteq X$ containing $Z$. At a gap representative $q$ on $T$, the flag equations give $\dim \pi(T) \le \dim Y + a(Z)$, while $\Omega(T_q T) = \Lie(M_Y)_\C$ and $s$ independent horizontal directions give $s + a(Y) \le \dim \pi(T) \le \dim Y + a(Z)$. Optimality forces $Y = Z$, so $D_Z \le \spow$ and (by~\cite[Theorem~7.6(i)]{OpenAIZP2026}) $H \le \spow$, contradicting $u = \max(D_Z, H)$.
+\end{proof}
+
+\begin{corollary}[Algebraic values on the comparison torsor]\label{cor:torsor-values}
+Let $b$ have complexity $\le B$. If a tuple of rational expressions in $c(b)$ with collective complexity $\pp$ is defined and takes values in $\kb$, then all values lie in a common field of degree $\pp$ with logarithmic heights $\pp$.
+\end{corollary}
+\begin{proof}
+Each rational expression is constant on its domain on the irreducible torsor $c(b) M_b$ by genericity over $\kb$. Sampling one algebraic point on $c(b) M_b$ avoiding the product of denominators and substituting yields polynomial degree and height bounds without taking a growing compositum.
+\end{proof}
+
+\begin{lemma}[Reading global Chow complexity from a smooth branch]\label{lem:jet}
+Let $b$ have complexity $\pp$. Suppose $m$ polynomial equations in base and frame coordinates of complexity $\pp$ vanish at $b$ with independent differentials on the comparison graph, and their common germ is an open analytic branch of an irreducible algebraic variety $Y/\kb$ of degree $D \le \pp$. Then $Y$ has Chow complexity $\pp$.
+\end{lemma}
+\begin{proof}
+Choose an invertible dependent Jacobian block leaving $k = \dim Y$ free \'etale base coordinates, and lift the free coordinate derivations via the algebraic connection and Cramer's rule to polynomial vector fields $V$ on ambient affine base-and-frame space (after clearing denominators), tangent to the equations and horizontal. For any polynomial $P$ of degree $\le D$ in output coordinates, its vanishing order along a detecting trajectory on the branch, if finite, is bounded by Gabrielov--Binyamini's multiplicity theorem~\cite[Corollary~1]{Binyamini2014}: in fixed ambient dimension $N$,
+\[
+ J \le 2^{N+1}\bigl(d + (N-1)(e-1)\bigr)^N = \pp
+\]
+(Lean: \texttt{gabrielov\_binyamini\_poly\_bound}). Form the matrix whose columns are the Taylor expansions through order $J$ along the branch of all monomials of degree $\le D$ in the output chart. Because the branch is Zariski dense in $Y$, its kernel is the exact space of equations of $Y$ through degree $D$. Adjoining the inverse of the Jacobian denominator makes the unit-velocity lifts polynomial, so every matrix entry is a rational expression in $c(b)$ of collective complexity $\pp$; hence the entries of the reduced row echelon form of the kernel are algebraic values of rational expressions in $c(b)$ of collective complexity $\pp$. Corollary~\ref{cor:torsor-values} bounds their common field degree and heights by $\pp$. Since equations through degree $D$ cut out $Y$ set-theoretically, converting to normalized Chow coordinates in fixed dimension yields Chow complexity $\pp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}(2)]
+By Proposition~\ref{prop:arith}(3), every optimum $Z \in \OO(X)$ has complexity $\pp$; sampling gives a smooth algebraic point $b \in Z$ of complexity $\pp$, and Proposition~\ref{prop:arith}(1) supplies a detecting list of norm bound $L = \pp$. By Theorem~\ref{thm:F}(1), the sum of degrees over distinct special closures $S_Z$ is $O((1+L)^r) = \pp$ (verified in Lean as \texttt{theorem\_F\_polynomial\_special\_closure\_degree}). For each such special closure $Y = S_Z$, the optima with closure $Y$ are irreducible components of $X \cap Y$, whose degree sum is polynomial by fixed-dimensional B\'ezout/elimination; summing over all distinct $Y$ gives $\sum_{Z \in \OO(X)} (\deg Z + \deg S_Z) \le \pp$. Applying Lemma~\ref{lem:branch} at $b$ (retaining independent rows of $\rho(c(x))v \in F^0_{\mathrm{dR}}(x)$) and Lemma~\ref{lem:jet} bounds the Chow complexity of every $S_Z$ by $\pp$. Finite descent to the original mixed Shimura variety costs only polynomial factors. Taking $X = A$ gives the polynomial complexity of $S_A$ for any irreducible algebraic $A$.
+\end{proof}
+
+% ==============================================================================
+\section{Formalization in Lean 4.36.0}
+\label{sec:lean}
+% ==============================================================================
+
+The companion Lean~4.36.0 + Mathlib~v4.36.0 library \texttt{ZilberPinkHodgePeriods} formally verifies 55 declarations across six modules with zero custom axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} only; verified by \texttt{Lean/Audit.lean} and recorded in \texttt{Lean/AXIOM-AUDIT.txt}). No external conjecture or classical analytic theorem is declared as an \texttt{axiom}; all external inputs enter strictly as explicit typed \texttt{Prop} fields in \texttt{Hypotheses.lean}. Table~\ref{tab:lean-map} summarizes the module structure and exact fidelity of the formalization; a complete claim-by-claim map is maintained in \texttt{PROOF-AUDIT.md}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Module} & \textbf{Decls} & \textbf{Verified mathematical content (all zero-\texttt{sorry}, standard axioms)} \\
+\midrule
+\texttt{GradedLieLevel.lean} & 12 & Full proof of Lemma~\ref{lem:simple-gen} (simple graded Lie algebra generation from $|p|\ge 3$), nilpotent Lie algebra Frattini theorem, allowed negative Hodge types, level-$\ge 3$ vanishing on low-level targets, and unwanted-vs.-allowed Tate-bracket exclusion. \\
+\texttt{HypergeometricCounterexample.lean} & 14 & Unconditional proof of Theorem~\ref{thm:D} arithmetic: norm-one torus rational points vs.\ trivial derived group, exact $p=11$ Fedorov interlacing, Hodge numbers $(1,1,1,1,1)$, signature $(3,2)$, level-$3$ wedge in $\bigwedge^2$, $(\Z/11\Z)^\times$ stabilizer $\{\pm 1\}$, integral quintic companion reflection ($R^2 = I$, $\det R = -1$), and reflection-axis invariance of $K v + \lfrak v$. \\
+\texttt{HodgeOptimaAndUniformity.lean} & 12 & Defect decomposition $\nD = \hdef - \nu$, $\hdef$- and Klingler-optimality $\Rightarrow$ $\nD$-optimality, direct-sum monotonicity, orbit-dimension descent force ($Y=Z$), maximal special $\Rightarrow$ $\nD$-optimal, $\hdef$-optima are special, strong-induction atypical cover, codimension equality outside $E$, and $(t+1)$-step common-section telescoping contradiction. \\
+\texttt{CuspNormAndMultiplicity.lean} & 9 & Correlation-matrix eigenvalue bound $\lambda_k \ge c/n^{n-1}$, short-index integrality vanishing, long- and short-index Siegel bounds, elliptic sharpness $(e+\tau f)(e+\bar\tau f) = e^2 + Nf^2$, MVT projected-derivative sublevel diameter $4\tau/\delta$, Borel--Cantelli summability $\sum \exp(N^C - \frac{5}{8}N^h)$, gap scale $u = B^{\sqrt{j}}$, and Gabrielov--Binyamini polynomial bound. \\
+\texttt{MainTheorems.lean} & 8 & Headline theorems \texttt{theorem\_A\_descent} through \texttt{theorem\_F\_polynomial\_special\_closure\_degree} wiring Modules~1--4 with explicit hypotheses in \texttt{Hypotheses.lean} (with \texttt{theorem\_D\_unconditional\_cm\_counterexample} completely unconditional). \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of the 55 audited Lean~4.36.0 declarations in \texttt{ZilberPinkHodgePeriods}.}
+\label{tab:lean-map}
+\end{table}
+
+% ==============================================================================
+\begin{thebibliography}{10}
+
+\bibitem{BBKT2023}
+B.~Bakker, Y.~Brunebarbe, B.~Klingler, and J.~Tsimerman,
+\emph{Definability of mixed period maps},
+J. Eur. Math. Soc. (JEMS) (2023), \url{https://arxiv.org/abs/2006.12403}.
+
+\bibitem{BGST2023}
+B.~Bakker, T.~W.~Grimm, C.~Schnell, and J.~Tsimerman,
+\emph{Finiteness for self-dual classes in integral variations of Hodge structure},
+\'Epijournal de G\'eom\'etrie Alg\'ebrique (2023), \url{https://arxiv.org/abs/2112.06995}.
+
+\bibitem{BKU2024}
+G.~Baldi, B.~Klingler, and E.~Ullmo,
+\emph{On the distribution of the Hodge locus},
+Invent. Math. \textbf{235} (2024), 441--487, \url{https://arxiv.org/abs/2107.08838}.
+
+\bibitem{Binyamini2014}
+G.~Binyamini,
+\emph{Multiplicity estimates: a Morse-theoretic approach},
+Ann. of Math. (2) \textbf{185} (2017), 339--393, \url{https://arxiv.org/abs/1406.1858}.
+
+\bibitem{CDK1995}
+E.~Cattani, P.~Deligne, and A.~Kaplan,
+\emph{On the locus of Hodge classes},
+J. Amer. Math. Soc. \textbf{8} (1995), 483--506.
+
+\bibitem{Fedorov2018}
+R.~Fedorov,
+\emph{Variations of Hodge structures for hypergeometric differential operators and parabolic Higgs bundles},
+Int. Math. Res. Not. IMRN (2018), 5583--5608, \url{https://arxiv.org/abs/1505.01704}.
+
+\bibitem{Khelifa2026}
+N.~Khelifa,
+\emph{On the distribution of mixed Hodge loci},
+arXiv preprint, version~2 (2026), \url{https://arxiv.org/abs/2603.20272v2}.
+
+\bibitem{Klingler2017}
+B.~Klingler,
+\emph{Hodge loci and atypical intersections: conjectures},
+arXiv preprint (2017), \url{https://arxiv.org/abs/1711.09387}.
+
+\bibitem{OpenAIZP2026}
+OpenAI,
+\emph{Effective Zilber--Pink for mixed Shimura varieties},
+preprint dated December~11, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}.
+
+\bibitem{Urbanik2024}
+D.~Urbanik,
+\emph{Degrees of Hodge loci},
+arXiv preprint (2024), \url{https://arxiv.org/abs/2412.08924}.
+
+\end{thebibliography}
+
+\end{document}

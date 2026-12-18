@@ -1,0 +1,95 @@
+'ZilberPinkHodgePeriods.allowed_negative_hodge_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.allowed_negative_hodge_weight' depends on axioms: [propext, Quot.sound]
+'ZilberPinkHodgePeriods.unwanted_weight_neg1_no_tate_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.abs_add_ge_two_of_ge_three_of_le_one' depends on axioms: [propext, Quot.sound]
+'ZilberPinkHodgePeriods.GradedInvariantLie.mem_highSubalgebra_of_abs_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.GradedInvariantLie.bracket_mem_highOrth' depends on axioms: [propext, Quot.sound]
+'ZilberPinkHodgePeriods.GradedInvariantLie.highOrth_le_low_degrees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.GradedInvariantLie.high_degree_annihilates_highOrth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.GradedInvariantLie.high_degree_generates_simple_lie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.simple_graded_hom_to_low_level_eq_zero' depends on axioms: [propext, Quot.sound]
+'ZilberPinkHodgePeriods.subalgebra_sup_lcs_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.nilpotent_subalgebra_surj_abelianization_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.imaginary_quadratic_torus_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.norm_one_torus_rational_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.norm_one_torus_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.alpha_beta_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.fedorov_exponents_interlaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.fedorov_filter_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.fedorov_rho_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.hypergeom_hodge_numbers_and_signature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.hypergeom_level_three_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.zmod11_exponent_set_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.companion5_mul_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.companionRatio5_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.companionRatio5_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.reflection_axis_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.delta_eq_partial_sub_fiber' depends on axioms: [propext]
+'ZilberPinkHodgePeriods.HodgeInvariants.partialOptimal_imp_deltaOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.klinglerOptimal_imp_partialOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.directSum_deltaOptimal_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.descent_orbit_ineq_forces_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.maximal_special_is_deltaOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.partialOptimal_in_ambient_is_special' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.atypical_contained_in_proper_partialOptimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.HodgeInvariants.outside_exceptional_codim_eq_orbit_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.fin_telescope_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.common_section_telescoping_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.common_section_telescoping_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.eigenvalue_lower_bound_from_trace_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.short_index_integrality_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.siegel_long_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.siegel_short_index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.elliptic_cusp_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.mvt_projected_derivative_sublevel_diam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.borel_cantelli_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.gap_scale_exponent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.gabrielov_binyamini_poly_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_A_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_A_finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_B_maximal_special_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_B_atypical_covered_by_finite_specials' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.theorem_C_high_level_quotient_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_D_unconditional_cm_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.theorem_E_pointwise_rank_and_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.theorem_F_polynomial_special_closure_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

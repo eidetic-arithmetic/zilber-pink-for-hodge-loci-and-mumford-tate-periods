@@ -1,0 +1,66 @@
+import ZilberPinkHodgePeriods
+
+-- Module 1: Graded Lie Algebras of High Level and Nilpotent Abelianization
+#print axioms ZilberPinkHodgePeriods.allowed_negative_hodge_types
+#print axioms ZilberPinkHodgePeriods.allowed_negative_hodge_weight
+#print axioms ZilberPinkHodgePeriods.unwanted_weight_neg1_no_tate_bracket
+#print axioms ZilberPinkHodgePeriods.abs_add_ge_two_of_ge_three_of_le_one
+#print axioms ZilberPinkHodgePeriods.GradedInvariantLie.mem_highSubalgebra_of_abs_ge_two
+#print axioms ZilberPinkHodgePeriods.GradedInvariantLie.bracket_mem_highOrth
+#print axioms ZilberPinkHodgePeriods.GradedInvariantLie.highOrth_le_low_degrees
+#print axioms ZilberPinkHodgePeriods.GradedInvariantLie.high_degree_annihilates_highOrth
+#print axioms ZilberPinkHodgePeriods.GradedInvariantLie.high_degree_generates_simple_lie
+#print axioms ZilberPinkHodgePeriods.simple_graded_hom_to_low_level_eq_zero
+#print axioms ZilberPinkHodgePeriods.subalgebra_sup_lcs_eq_top
+#print axioms ZilberPinkHodgePeriods.nilpotent_subalgebra_surj_abelianization_eq_top
+
+-- Module 2: Unconditional Counterexamples (Norm-One Torus & p=11 Hypergeometric VHS)
+#print axioms ZilberPinkHodgePeriods.imaginary_quadratic_torus_comm
+#print axioms ZilberPinkHodgePeriods.norm_one_torus_rational_points
+#print axioms ZilberPinkHodgePeriods.norm_one_torus_nontrivial
+#print axioms ZilberPinkHodgePeriods.alpha_beta_strictMono
+#print axioms ZilberPinkHodgePeriods.fedorov_exponents_interlaced
+#print axioms ZilberPinkHodgePeriods.fedorov_filter_eq
+#print axioms ZilberPinkHodgePeriods.fedorov_rho_values
+#print axioms ZilberPinkHodgePeriods.hypergeom_hodge_numbers_and_signature
+#print axioms ZilberPinkHodgePeriods.hypergeom_level_three_wedge
+#print axioms ZilberPinkHodgePeriods.zmod11_exponent_set_stabilizer
+#print axioms ZilberPinkHodgePeriods.companion5_mul_ratio
+#print axioms ZilberPinkHodgePeriods.companionRatio5_sq
+#print axioms ZilberPinkHodgePeriods.companionRatio5_det
+#print axioms ZilberPinkHodgePeriods.reflection_axis_invariance
+
+-- Module 3: Hodge Optima, Descent Dimension Tests, Special Subvarieties, and Uniformity
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.delta_eq_partial_sub_fiber
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.partialOptimal_imp_deltaOptimal
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.klinglerOptimal_imp_partialOptimal
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.directSum_deltaOptimal_transfer
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.descent_orbit_ineq_forces_eq
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.maximal_special_is_deltaOptimal
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.partialOptimal_in_ambient_is_special
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.atypical_contained_in_proper_partialOptimal
+#print axioms ZilberPinkHodgePeriods.HodgeInvariants.outside_exceptional_codim_eq_orbit_drop
+#print axioms ZilberPinkHodgePeriods.fin_telescope_sum
+#print axioms ZilberPinkHodgePeriods.common_section_telescoping_ineq
+#print axioms ZilberPinkHodgePeriods.common_section_telescoping_contradiction
+
+-- Module 4: Cusp Norm Bounds, MVT Derivative Exclusion, Borel–Cantelli, and Gap Scaling
+#print axioms ZilberPinkHodgePeriods.eigenvalue_lower_bound_from_trace_det
+#print axioms ZilberPinkHodgePeriods.short_index_integrality_vanishing
+#print axioms ZilberPinkHodgePeriods.siegel_long_index_bound
+#print axioms ZilberPinkHodgePeriods.siegel_short_index_bound
+#print axioms ZilberPinkHodgePeriods.elliptic_cusp_sharpness
+#print axioms ZilberPinkHodgePeriods.mvt_projected_derivative_sublevel_diam
+#print axioms ZilberPinkHodgePeriods.borel_cantelli_summable
+#print axioms ZilberPinkHodgePeriods.gap_scale_exponent_comparison
+#print axioms ZilberPinkHodgePeriods.gabrielov_binyamini_poly_bound
+
+-- Module 5: Headline Theorems A–F
+#print axioms ZilberPinkHodgePeriods.theorem_A_descent
+#print axioms ZilberPinkHodgePeriods.theorem_A_finiteness
+#print axioms ZilberPinkHodgePeriods.theorem_B_maximal_special_finite
+#print axioms ZilberPinkHodgePeriods.theorem_B_atypical_covered_by_finite_specials
+#print axioms ZilberPinkHodgePeriods.theorem_C_high_level_quotient_engine
+#print axioms ZilberPinkHodgePeriods.theorem_D_unconditional_cm_counterexample
+#print axioms ZilberPinkHodgePeriods.theorem_E_pointwise_rank_and_measure
+#print axioms ZilberPinkHodgePeriods.theorem_F_polynomial_special_closure_degree
