@@ -93,3 +93,11 @@
 'ZilberPinkHodgePeriods.theorem_F_polynomial_special_closure_degree' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'ZilberPinkHodgePeriods.compact_conjugation_orth_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.finite_dim_nondeg_orth_sup_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.high_degree_generates_simple_lie_from_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZilberPinkHodgePeriods.goursat_simple_lie_subdirect_eq_top' depends on axioms: [propext, Quot.sound]
+'ZilberPinkHodgePeriods.correlation_rayleigh_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZilberPinkHodgePeriods.siegel_full_coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

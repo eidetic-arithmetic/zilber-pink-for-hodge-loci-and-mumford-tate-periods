@@ -64,3 +64,11 @@ import ZilberPinkHodgePeriods
 #print axioms ZilberPinkHodgePeriods.theorem_D_unconditional_cm_counterexample
 #print axioms ZilberPinkHodgePeriods.theorem_E_pointwise_rank_and_measure
 #print axioms ZilberPinkHodgePeriods.theorem_F_polynomial_special_closure_degree
+
+-- Module 6: DeepBridges (v2)
+#print axioms ZilberPinkHodgePeriods.compact_conjugation_orth_disjoint
+#print axioms ZilberPinkHodgePeriods.finite_dim_nondeg_orth_sup_top
+#print axioms ZilberPinkHodgePeriods.high_degree_generates_simple_lie_from_compact
+#print axioms ZilberPinkHodgePeriods.goursat_simple_lie_subdirect_eq_top
+#print axioms ZilberPinkHodgePeriods.correlation_rayleigh_lower_bound
+#print axioms ZilberPinkHodgePeriods.siegel_full_coordinate_bound

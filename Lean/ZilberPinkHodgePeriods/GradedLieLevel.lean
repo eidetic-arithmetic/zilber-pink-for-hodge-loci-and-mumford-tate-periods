@@ -306,7 +306,6 @@ theorem subalgebra_sup_lcs_eq_top
           h.toSubmodule ⊔ (lcsSubmodule K L (k + 1)).toSubmodule := by
       -- The Lie ideal bracket is the K-span of brackets ⁅x, y⁆.
       rw [LieSubmodule.lieIdeal_oper_eq_linear_span]
-      change Submodule.span K _ ≤ _
       rw [Submodule.span_le]
       rintro _ ⟨⟨x, -⟩, ⟨y, -⟩, rfl⟩
       have hx_mem : x ∈ h.toSubmodule ⊔ (lcsSubmodule K L k).toSubmodule := by

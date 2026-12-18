@@ -4,3 +4,4 @@ import ZilberPinkHodgePeriods.HodgeOptimaAndUniformity
 import ZilberPinkHodgePeriods.CuspNormAndMultiplicity
 import ZilberPinkHodgePeriods.Hypotheses
 import ZilberPinkHodgePeriods.MainTheorems
+import ZilberPinkHodgePeriods.DeepBridges

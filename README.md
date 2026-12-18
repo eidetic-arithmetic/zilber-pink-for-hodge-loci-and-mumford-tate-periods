@@ -1,6 +1,6 @@
 # Zilber–Pink for Geometric Hodge Loci, Level-Three Algebraicity, the Mumford–Tate Period Conjecture, and Polynomial Mixed Bounds
 
-This release packages the paper *Zilber–Pink for Geometric Hodge Loci, Level-Three Algebraicity, the Mumford–Tate Period Conjecture, and Polynomial Mixed Bounds* together with its standalone Lean 4.36.0 + Mathlib v4.36.0 formalization (`ZilberPinkHodgePeriods`, 55 audited declarations, zero custom axioms).
+This release packages the paper *Zilber–Pink for Geometric Hodge Loci, Level-Three Algebraicity, the Mumford–Tate Period Conjecture, and Polynomial Mixed Bounds* together with its standalone Lean 4.36.0 + Mathlib v4.36.0 formalization (`ZilberPinkHodgePeriods`, 61 audited declarations, zero custom axioms).
 
 ## Headline Results
 
@@ -22,7 +22,7 @@ This release packages the paper *Zilber–Pink for Geometric Hodge Loci, Level-T
 
 - **Paper:** [`papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.pdf`](papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.pdf) (source `.tex` alongside it)
 - **Claim-by-claim proof audit:** [`papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md`](papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md)
-- **Lean 4.36.0 library:** [`Lean/ZilberPinkHodgePeriods.lean`](Lean/ZilberPinkHodgePeriods.lean) and modules under [`Lean/ZilberPinkHodgePeriods/`](Lean/ZilberPinkHodgePeriods/) (55 audited declarations, zero `sorry`, zero custom axioms; see [`Lean/AXIOM-AUDIT.txt`](Lean/AXIOM-AUDIT.txt)).
+- **Lean 4.36.0 library:** [`Lean/ZilberPinkHodgePeriods.lean`](Lean/ZilberPinkHodgePeriods.lean) and modules under [`Lean/ZilberPinkHodgePeriods/`](Lean/ZilberPinkHodgePeriods/) (61 audited declarations, zero `sorry`, zero custom axioms; see [`Lean/AXIOM-AUDIT.txt`](Lean/AXIOM-AUDIT.txt)).
 
 ## Verification
 
