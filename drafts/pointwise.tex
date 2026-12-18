@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\kb}{\overline{\Q}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Loc}{\operatorname{Loc}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\ZZ}{\textup{ZP}}
+\title{The exact differential rank of a period comparison at every point\\
+\large From finite-precision comparison to ordinary algebraic loci}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use OpenAI's finite-precision comparison theorem to compute
+the rank of the period discrepancy on the ordinary algebraic locus
+of any complex point of a comparison graph. It is the dimension
+of the generic Mumford--Tate group on the algebraic locus of the
+base point, even when the point itself has extra Hodge tensors.
+The difference between transcendence degree and this rank is
+exactly the local dimension of the intersection with the graph.
+Almost every point of the resulting local branch satisfies a
+power bound for the negative logarithm of every nonzero polynomial
+value, including when the branch consists of a single point.
+The method uses the rational derivatives preserving the branch.
+A low algebraic locus invariant under them has to contain the
+original point exactly, regardless of the size of its defining
+equations.
+\end{abstract}
+
+\section{Pointwise statements}
+
+Work over $k=\kb\subset\C$. Fix a path-geometric system on
+a smooth connected quasi-projective variety $S/k$ in the sense of
+OpenAI \cite[Definitions 6.4--6.7]{ZP}, denoted \ZZ\ below.
+Include a Tate line, take level and use the algebraic frame charts
+of \ZZ, Theorem 7.6. We may sum fixed systems, including
+constant ones. For a marked branch write the comparison
+from Betti into de Rham coordinates as $c(x)$. Use a single
+frame symbol also for a tuple of frames, with all inverses
+included in the algebraic chart. Adjoin any finite list $w$
+of free affine coordinates. The comparison graph is
+\[
+                \Gamma=\{(x,\sigma,w):\ \sigma=c(x)\}.
+\]
+In the frame space put
+\[
+       \Phi=c(x)^{-1}\sigma,\qquad
+       \Omega=\Phi^{-1}d\Phi=\sigma^{-1}\nabla\sigma ,
+\]
+where $\nabla$ is the algebraic connection, acting column by
+column. The logarithmic differential $\Omega$ is algebraic
+over $k$ by horizontality, although $\Phi$ is analytic.
+
+For any ordinary complex point $p=(x,c(x),w)$ write
+\[
+                 D=\Loc_k(p),\qquad X=\Loc_k(x)
+\]
+for the irreducible algebraic loci in these charts. Mark the
+generic Mumford--Tate group $M_X$ of the system on $X$
+at $x$, a smooth point of $X$ by genericity over $k$.
+Thus $M_X$ fixes precisely the generic Hodge tensors in its
+tensor constructions, using a connected marked neighborhood
+for the condition that a tensor stays Hodge
+\cite[Section 6.1]{ZP}.
+
+\begin{theorem}\label{arith}
+At every such $p$,
+\begin{equation}\label{rank}
+                 \Omega_p(T_pD)=\Lie(M_X)_\C .
+\end{equation}
+The germ $D\cap\Gamma$ at $p$ is smooth, and
+\begin{equation}\label{size}
+        \td_k k(x,c(x),w)
+             =\dim M_X+\dim_p(D\cap\Gamma).
+\end{equation}
+These assertions allow arbitrary transcendental $x,w$.
+\end{theorem}
+
+For example if $x\in S(k)$ and there are no extras,
+the transcendence degree of the full comparison is
+$\dim\MT_x$. At a moving point the generic group on
+$X$ can be strictly larger than $\MT_x$.
+No identification of Hodge tensors with algebraic cycles is
+used or claimed.
+
+Here is the accompanying quantitative statement. Give a
+polynomial $P$ over $k$ budget $B\ge2$ if its degree, the degree
+of a common number field for the coefficients and all absolute
+logarithmic coefficient heights are at most $B$.
+
+\begin{theorem}\label{measure}
+On a sufficiently small connected patch of $D\cap\Gamma$
+about $p$, almost every point $a$ has the following property.
+There is a finite exponent $C_a$ such that for every polynomial
+of budget $B$,
+\begin{equation}\label{finite}
+             P(a)=0\qquad\hbox{or}\qquad
+                          |P(a)|\ge \exp(-B^{C_a}).
+\end{equation}
+One may take Lebesgue measure in complex local coordinates
+on this patch, or real Lebesgue measure on a real coordinate
+box in the same parameterization. If $\dim_p(D\cap\Gamma)=0$
+the assertion holds at $p$ itself.
+\end{theorem}
+
+This does not claim \eqref{finite} at every point of a
+positive dimensional branch. The free coordinates alone
+permit arbitrary exceptional Diophantine behavior.
+The argument gives existence of an exponent. The only
+arithmetic comparison input is \ZZ, Theorem 7.6(ii) in
+setting U. The proof takes the derivative selection in
+\ZZ, Lemma 8.3 and the invariant-locus argument of
+\cite[Section 3]{descent} in a different direction. We
+work on the actual algebraic locus of a single point,
+so no optimality or flag-dimension comparison is needed.
+
+\section{The local branch}
+
+The locus $D$ is smooth at $p$ and the rank of
+$\Omega|_{TD}$ is generic there, since failure of either
+condition would give a proper closed condition over $k$.
+Restrict to an algebraic open containing $p$ on which
+these conditions persist. On the analytic patch the
+map $\Phi|_D$ has the same constant rank $r$ by the
+displayed logarithmic derivative. Its fiber at $1$ is
+$D\cap\Gamma$, smooth by the holomorphic constant rank
+theorem. Put $s=\dim D-r$.
+
+Choose $s$ ambient coordinates $t_1,\ldots,t_s$ whose
+differentials restrict to a basis of the dual of
+$\ker(\Omega|_{T_pD})$. On an open of $D$ containing
+$p$ there are rational vector fields $V_j$ over $k$
+given by
+\[
+          V_j\in TD,\qquad \Omega(V_j)=0,\qquad
+                           V_j t_i=\delta_{ij}.
+\]
+This follows by linear algebra with a nonvanishing minor.
+We may use an affine rescaling of the chosen coordinates
+over $k$. The fields lift the coordinate derivatives on
+the fiber, since vanishing of $\Omega$ is precisely
+tangency to the fibers. Parameterize a small patch
+of that fiber by a holomorphic map $b(t)$ extending
+past a closed polydisk. The coefficients of $b$ can be
+arbitrary complex numbers. Shrink the patch so every
+denominator of the $V_j$ stays bounded away from zero.
+Use a smaller open polydisk for the points we select,
+with $p$ in its image. The comparison is taken over the
+same marked determination throughout. One may use
+a chart about the base point with margin, choosing
+an interior semialgebraic polydisk in an \'etale
+chart over $k$. Changing a marking by a fixed rational
+matrix or changing algebraic frames over $k$ just
+changes coordinates in the rank statement.
+
+\section{Selecting a point with controlled derivatives}
+
+\begin{lemma}\label{select}
+For almost every ordinary parameter $t$ in the smaller
+box, the following holds for any rational $h$ greater
+than a fixed constant $h_0$. For all sufficiently large
+integers $N$, depending on $t,h$, and every polynomial
+of budget $N$,
+\begin{equation}\label{bc}
+       |P(b(t))|<e^{-N^h}\quad\Longrightarrow\quad
+       |(V_jP)(b(t))|\le e^{-N^h/8}\qquad(1\le j\le s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The case $s=0$ is vacuous. The number of polynomials of
+budget $N$ is at most $\exp(N^C)$ for a fixed $C$ and
+large $N$, by counting integral minimal polynomials
+and choices of root for each coefficient. There are
+only polynomially many monomials in fixed dimension.
+On a slightly smaller polydisk still containing a margin
+about the box, all values of $P\circ b$ and their
+first and second derivatives are bounded by
+$\exp(N^C)$ after increasing $C$, by substitution
+and Cauchy estimates.
+
+Fix $h>C$ and put $\tau=\exp(-N^h)$. On lines in the
+real direction of the $j$th parameter divide the box
+into intervals of length at most $\tau^{1/4}$, using
+$O(\tau^{-1/4})$ intervals per line. If one contains
+a violation for a given $P,j$, project the complex
+values of the function onto the real direction of its
+derivative there. On the whole interval this projected
+derivative exceeds $\tau^{1/8}/2$ for large $N$, by
+the second derivative bound. Hence the part with
+$|P\circ b|<\tau$ has length $O(\tau^{7/8})$. Integration
+over the other real coordinates and summation over
+$P,j$ give a bound $O(\exp(N^C)\tau^{5/8})$ for
+the measure of all violations. This is summable over $N$.
+Apply Borel--Cantelli, then take the intersection over
+the countable set of $h$. Holomorphy identifies the
+real-direction derivatives with $V_jP$, also on the
+real parameter box.
+\end{proof}
+
+\section{Restoring the ordinary locus}
+
+We recall the scale conventions from \ZZ, Sections 7.1--7.6.
+In a countably saturated enlargement of ordinary mathematics
+(setting U) let $u$ be an arbitrary positive infinite scale.
+Low data have lengths, polynomial degrees, common number
+field degree and absolute logarithmic heights at most
+$u^{o(1)}$. The latter bound means at most $u^\epsilon$
+for every positive standard $\epsilon$. Fix a standard
+integer $g>h_0$. A number is moderate if its positive
+log modulus is at most $u^{g+o(1)}$, and negligible
+if zero or its inverse is not moderate. Gap means
+that every low polynomial negligible at the tuple
+vanishes there. A moderate tuple has a residue low locus,
+the smallest low algebraic locus of any representative
+with gap, where representative means a tuple differing
+negligibly. By \ZZ, Lemmas 7.2--7.5, such representatives
+are smooth and low generic on the locus, i.e.\ they
+belong to all its low dense opens. Projections map
+residue low loci dominantly to the corresponding loci.
+Any representative on the residue low locus has gap.
+Use internal algebraic varieties, internal complex
+numbers and internal algebraic numbers throughout
+this step.
+
+Choose an ordinary $a=b(t)$ satisfying
+Lemma~\ref{select}, using $a=p$ if $s=0$.
+For any low polynomial we then have
+\begin{equation}\label{control}
+          P(a)\text{ negligible }\quad\Longrightarrow\quad
+                 (V_jP)(a)\text{ negligible for each }j .
+\end{equation}
+Indeed in the nonzero case choose a standard rational
+$h>g$ with $|P(a)|<\exp(-u^h)$, possible by the definition
+of negligibility, and use any such $h$ in the zero case.
+Apply \eqref{bc} by transfer at $N=\lfloor u\rfloor$,
+which exceeds the budget of the low polynomial. The resulting
+bound $\exp(-N^h/8)$ is still negligible.
+
+Now apply \ZZ, Theorem 7.6(ii) to $a$. This gives a
+representative $q$ with gap \emph{on the comparison graph}.
+Write $Y$ for its exact low locus and $X'$ for that
+of the projection to the base. At $q$ the same input
+gives
+\begin{equation}\label{input}
+                  \Omega_q(T_qY)=\Lie(M_{X'})_\C
+\end{equation}
+internally, in the continued marking. As $D$ is
+defined over $k$ by standard equations and $a\in D$,
+we have $q\in D$ by gap, and hence $Y\subset D$.
+In this section the same notation is used for a standard
+object and its internal extension. By the ordinary
+margins and the constant rank chart, $q$ belongs
+to the same parameterized local branch $b$.
+
+\begin{lemma}\label{whole}
+The low locus $Y$ equals the internal extension of $D$.
+\end{lemma}
+\begin{proof}
+Take low polynomial equations for $Y$ cutting it out
+smoothly at $q$, as supplied on a low open by \ZZ,
+Lemmas 7.2--7.3. Each such $P$ is negligible at $a$,
+hence $V_jP$ is negligible at $a$ by \eqref{control}
+and at $q$ by equality of residues. The denominators
+of our fields have nonnegligible values in this patch.
+After clearing them the resulting low polynomial vanishes
+at $q$ by gap and therefore on $Y$ by low genericity.
+Thus every $V_j$ is tangent to $Y$ on an open about $q$.
+Here it is important to obtain identities on a neighborhood,
+since tangency just at $q$ would not suffice.
+
+Trim the chart near $q$ so that $Y$ is smooth there.
+Local uniqueness for analytic integral curves now shows
+that successive flows of the $V_j$ through $q$ stay on
+$Y$. On the branch these flows are the parameter translations.
+Consequently $Y$ contains a relatively open piece of $b$.
+This reasoning is internal, so the radius may be
+infinitesimal. By the internal identity theorem on the
+connected parameter polydisk, the defining polynomials
+of $Y$ vanish on the entire patch, hence at the original
+point $p$. One can work in the ambient affine chart with
+equations of the relative closure, so no open restrictions
+on a smooth neighborhood of $q$ are imposed at this last
+step. When $s=0$, $q=p$ already.
+
+By definition of $D$, every polynomial over $k$ vanishing
+at $p$ vanishes on $D$. This is an ordinary assertion
+quantifying over all finite polynomials with no degree
+bound. Transfer gives the identical assertion for internal
+polynomials over the internal algebraic numbers, at the
+same standard $p$. Apply it to the equations of $Y$.
+It gives $D\subseteq Y$, proving equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{arith}]
+Projection gives $X'=X$ internally, since the algebraic
+locus of $x$ is the closure of the projection of $D$.
+Thus in \eqref{input} the generic group is the internal
+extension of the ordinary generic group. Indeed we work
+on the same marked branch of the smooth locus of $X$
+throughout, shrinking the original patch about $p$
+to achieve this. The ordinary description by generic
+Hodge tensors in this marking transfers.
+
+The form $\Omega$ and $TD$ are algebraic over $k$ and
+$\Lie(M_X)$ is rational. The inclusion
+$\Omega(TD)\subseteq\Lie(M_X)_\C$ at $q$ therefore holds
+generically on $D$, since $q$ is low generic there.
+This follows directly by expressing a basis of $TD$
+on an open by minors and imposing the rational linear
+equations of the Lie algebra. Such an open about $p$
+contains the chosen small patch and $q$. The rank at
+$q$ is the generic rank on $D$, hence equals the
+rank at $p$. The inclusion at the standard generic point
+$p$ and equality of dimensions prove \eqref{rank}.
+The constant rank description of the fiber gives
+\eqref{size}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{measure}]
+For every $a$ as above and any infinite scale,
+Lemma~\ref{whole} shows $a\in Y$, since $a\in D$.
+Thus $a$ itself has gap by \ZZ, Lemma 7.5. If
+\eqref{finite} failed for all exponents, choose for
+successive integers $j$ budgets $B_j\ge2$ and polynomials
+$P_j$ of these budgets such that
+\[
+                   0<|P_j(a)|<\exp(-B_j^j).
+\]
+In the enlargement take an infinite $j$ and
+$u=B_j^{\sqrt{j}}$. Then $P_j$ is low and its value is
+negligible at precision $g$, contradicting gap.
+Lemma~\ref{select} proves the assertion for almost every
+parameter.
+\end{proof}
+
+\section{Two consequences for comparison data}
+
+\begin{corollary}\label{iso}
+A point $p$ on the graph is isolated there by algebraic
+equations over $k$ if and only if
+$\td_k k(x,c(x),w)=\dim M_X$.
+In this case every polynomial value satisfies
+\eqref{finite}, with an exponent depending on $p$.
+\end{corollary}
+\begin{proof}
+Every such equation through $p$ contains $D$. Conversely
+$D$ itself has finitely many defining equations over $k$.
+Apply the two theorems.
+\end{proof}
+
+\begin{corollary}\label{fixed}
+For a PG system at an algebraic point with Tate included,
+the algebraic locus of its comparison in the frame group is
+the full comparison coset $cM_x$ of its Mumford--Tate group.
+All Hodge tensors have algebraic images in the de Rham
+realization under the corresponding comparisons.
+\end{corollary}
+\begin{proof}
+Use \ZZ, Theorem 7.6(i) on the algebraic point, or its
+ordinary consequence just after the proof in Section 15.
+For every fixed rational Hodge vector its comparison
+is internal algebraic by that input and equals the
+original standard comparison. Transfer therefore makes
+it algebraic in the ordinary sense. Take the finite
+detecting tensor constructions of \ZZ, Lemma 6.1.
+Their comparison equations cut out the coset over $k$,
+which contains the locus. By \eqref{size} the dimensions
+agree, as the base is fixed and the graph point isolated
+without extras. The Mumford--Tate group is connected,
+so the coset is irreducible.
+\end{proof}
+
+In particular these results apply to every degree of
+smooth quasi-projective cohomology at an algebraic point,
+using Jouanolou's construction and affine weak Lefschetz,
+and to smooth pairs with a simple normal crossings boundary
+by the suspension of \ZZ, equation (6.3), as detailed in
+\cite[Section 2]{relative}. They concern the Hodge comparison
+coset. Replacing Hodge tensors by algebraic cycles requires
+a further comparison of the two groups.
+
+At a transcendental point of an algebraic family the right
+side of \eqref{size} uses the generic group on the arithmetic
+locus of the base. For example, spread smooth quasi-projective
+cohomology of a variety over a subfield
+$K\subset\C$ containing $k$, finitely generated here over $k$.
+Choose a smooth model $X$ of $K/k$ and use the point $x$
+specified by the embedding. Shrink the model for the smooth
+family with normal crossings compactification. Jouanolou's
+construction and hyperplane sections over the function field
+give the PG presentation on a dense open. A finite algebraic
+extension to carry out these steps does not change the
+transcendence degree or generic group. Thus for the full
+comparison, including Tate, in a $K$-basis on the de Rham
+side and rational Betti basis,
+\[
+     \td_k K(c(x))\ \ge\ \dim M_X\ \ge\ \dim\MT_x .
+\]
+Here we use \ZZ, Lemma 6.2 for pullback and specialization.
+The first inequality can be strict, with the exact difference
+given by \eqref{size}. Even equality in this inequality
+allows a drop in the point group. One must distinguish
+the fixed-fiber arithmetic assertion of Corollary~\ref{fixed}
+from the moving assertion.
+
+\begin{thebibliography}{9}
+\bibitem{ZP} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}
+{Effective Zilber--Pink for mixed Shimura varieties},
+December 2026, Sections 6--8, 15--16.
+\bibitem{descent} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/main/research/period-recovery/hodge.pdf}
+{Optimal Hodge loci over arbitrary complex parameters}.
+\bibitem{relative} Same programme,
+\href{relative-schanuel.pdf}{Schanuel's inequality over the
+field of all ordinary periods}.
+\end{thebibliography}
+\end{document}
