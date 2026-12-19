@@ -3,9 +3,9 @@
 fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
 3d76762abcc63b0ae8ddad0caea9fd7ad52fd0b97f050a814a6447dca3552f4d  ./CITATION.cff
 bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
-f7e110fe0bd13f3aac0da52e852d3ce0dc36759d35cea6a4621f9df5c2fe1de7  ./Lean/AXIOM-AUDIT.txt
-6d674d369faa853a804cbfa81a4264117a3a3f5415ef977b415231275db71cb9  ./Lean/Audit.lean
-ba6b24decf5a6054df5195f4e6410a8ba9964ccc53545c2bd0301e00777d8f20  ./Lean/ZilberPinkHodgePeriods.lean
+975ccfab4b6faaec168fb76cf4066288ca173ffe4d98443bc629e71adacd4045  ./Lean/AXIOM-AUDIT.txt
+333a5c88847a610fc28098b715ce985525a322b1b69bb958091c3ccd8ffcec6e  ./Lean/Audit.lean
+807284e9cc9fcbfdad0fe8d908916081d17ab528862b078feeacbe2fba0659e6  ./Lean/ZilberPinkHodgePeriods.lean
 e6a2b594e09022aa6eccda4cd3b3d9aa81a333fa4b7dececf4daef493a9b9898  ./Lean/ZilberPinkHodgePeriods/CuspNormAndMultiplicity.lean
 45d0839c20acee672d7d4b6d9a893f80205f19f14b7cd3b8c7b04d4e24e05fcd  ./Lean/ZilberPinkHodgePeriods/DeepBridges.lean
 892579987de7650c394201c60478f2b3063de92af083687e1369d1a6fe89a075  ./Lean/ZilberPinkHodgePeriods/GradedLieLevel.lean
@@ -13,11 +13,12 @@ afc7712d7d0d05e8074eb74360e87b76b2d5a024afd192a8783f5c70293ad4ec  ./Lean/ZilberP
 f5769c266beceffb5758a8864ab142072f2ad2d82014659bb66b14b589b16448  ./Lean/ZilberPinkHodgePeriods/HypergeometricCounterexample.lean
 fbea996d9efc61413a4a43d4fe2f215419b349b7e3b0aa077cc1acb864df25db  ./Lean/ZilberPinkHodgePeriods/Hypotheses.lean
 6adb8fbb498be864bcf1bb9f3ed0f149454ab30156c008a7c5d8306a2885d88c  ./Lean/ZilberPinkHodgePeriods/MainTheorems.lean
+6076b4d26eb50c39e4e2232a56939aa7ce270dd84bac4fa00bd14169b0231890  ./Lean/ZilberPinkHodgePeriods/PointwiseCoordinates.lean
 0ce00c33650fdf7851b4085c000c5f3bb5a18f8f2eeb5aee3bfb5d83aa540d16  ./Lean/lake-manifest.json
 8512788a072f9df6d29fe8393d30338b5b3a4ab2864020dcf12d18c77f8c7bba  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-cf5c48a0bb506a2fbf48e763cf40bcfb27d7655cacf23f0059f6580f8e9b6888  ./README.md
-87b7728f4feff804ac65519167b243a7e81c4b22dbac10e3d678d3861f8d5231  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md
+52b4029b65e175f6cce0c2bc860258ea904feb63b917b621483a4a450fb6de6e  ./README.md
+a6eaca69d66169c9b8f7588b426de8b95d69fda6f4f1ed5b3ee45ae5cfaf403e  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/PROOF-AUDIT.md
 b660300410e2fb38c4e4559d1a02061d1201597d36b4c7549993dc1f620113ce  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.pdf
 0a353e9f2907330d9edb5263bbf00a1a07470efeb32bfe2d1c1a661ccff4aaac  ./papers/zilber-pink-for-hodge-loci-and-mumford-tate-periods/Zilber-Pink-for-Hodge-Loci-and-Mumford-Tate-Periods.tex
 75568333ce6edc9780322548d6e7eee6f7caef346fc4953394a5f36dbfb66101  ./scripts/check_axioms.py

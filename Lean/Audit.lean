@@ -72,3 +72,4 @@ import ZilberPinkHodgePeriods
 #print axioms ZilberPinkHodgePeriods.goursat_simple_lie_subdirect_eq_top
 #print axioms ZilberPinkHodgePeriods.correlation_rayleigh_lower_bound
 #print axioms ZilberPinkHodgePeriods.siegel_full_coordinate_bound
+#print axioms ZilberPinkHodgePeriods.existsUnique_horizontal_coordinate_section
